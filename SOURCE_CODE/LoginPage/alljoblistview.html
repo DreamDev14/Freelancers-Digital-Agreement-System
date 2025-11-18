@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <title></title>
+  
+  
+  <link href="../home2/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  
+  <!-- Bootstrap core CSS -->
+  <link href="../home2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Material Design Bootstrap -->
+  <link href="../home2/css/mdb.min.css" rel="stylesheet">
+  <!-- Your custom styles (optional) -->
+  <link href="../home2/css/style.css" rel="stylesheet">
+  
+    <script src="../older/js/firebase.js"></script>
+  <script src="../older/js/firebase-firestore.js"></script>  
+  <script src="../older/js/config.js"></script> 
+ 
+  
+</head>
+ 
+ 
+ <style>
+ 
+ * {
+  box-sizing: border-box;
+}
+
+form.example input[type=text] {
+  padding: 10px;
+  font-size: 17px;
+  border: 1px solid grey;
+  float: left;
+  width: 80%;
+  background: #f1f1f1;
+}
+
+form.example button {
+  float: left;
+  width: 20%;
+  padding: 10px;
+  background: #2196F3;
+  color: white;
+  font-size: 17px;
+  border: 1px solid grey;
+  border-left: none;
+  cursor: pointer;
+}
+
+form.example button:hover {
+  background: #0b7dda;
+}
+
+form.example::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+ 
+ 
+ </style>
+ 
+ 
+
+<body class='animated fadeIn fixed-sn white-skin'>           <div id='loadermain' style='display:none;' class='gears bg-info'></div>
+
+  <!-- Start your project here-->
+ 
+  <!--Double navigation-->
+    <header>
+      <!-- Sidebar navigation -->
+      <div id="slide-out" class="side-nav fixed">
+        <ul class="custom-scrollbar">
+          <!-- Logo -->
+          <li> 
+          </li>
+          <!--/. Logo --> 
+		   
+          <!-- Side navigation links -->
+          <li>
+		  
+		   <hr class="sidebar-divider my-0">
+		  
+            <ul id='CreateNot_LOGGED_IN_Menu' class="collapsible collapsible-accordion">
+			 
+
+		   </ul>
+		   
+          </li>
+          <!--/. Side navigation links -->
+        </ul>
+        <div class="sidenav-bg mask-strong"></div>
+      </div>
+      <!--/. Sidebar navigation -->
+	  
+	  
+	  
+  <!-- Navbar -->
+      <nav class="navbar fixed-top navbar-toggleable-md navbar-expand-lg scrolling-navbar double-nav bg-primary">
+        <!-- SideNav slide-out button -->
+		
+        <div class="hambar">
+          <a href="#" data-activates="slide-out" class="button-collapse text-white pr-2 pl-2 ml-0"><i class="fas fa-bars"></i></a>
+        </div>
+        <!-- Breadcrumb-->
+        <div class="breadcrumb-dn mr-auto">
+     
+        </div>
+        <ul class="nav navbar-nav nav-flex-icons ml-auto navpad">
+		
+
+<div class="example" style="margin:auto;max-width:300px">
+  <input id='searbo' type="text" placeholder="Search.." name="search2">
+  <button type="submit" onclick=searmyjobs()><i class="fa fa-search"></i></button>
+</div>
+ 
+		  
+		 	       <!-- Nav Item - User Information -->
+            <li class="nav-item border border-top-0 border-bottom-0 border-right-0 ml-4">
+              <a id='myusername' class='ml-4 text-white' href=""> </a> 
+            </li>
+		  
+		  
+     
+      
+		  
+		  
+        </ul>
+      </nav>
+      <!-- /.Navbar -->
+    </header>
+    <!--/.Double navigation-->
+	
+	
+	
+	 <!--
+	 dynamic container start-->
+	<div style='margin-top:65px;margin-bottom:50px;' class='pt-4 pb-4 dycontontainer'>
+	
+	     <div class="d-sm-flex align-items-center justify-content-between mb-4 ml-3">
+            <h4 id='Main_head_Title' class="h4 mb-0 text-gray-800"></h4> 
+          </div>
+	
+	     <div id='adcontainerZZZ' class="row">
+	 
+	
+	
+	    </div>
+		
+			 
+	
+	</div>
+	
+	 <!--
+	 dynamic container ending-->
+	
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- Footer -->
+<footer id="CreateFooter" class="page-footer font-small blue pt-4"> 
+
+</footer>
+<!-- Footer -->
+  
+  
+  
+  
+  
+  
+  
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+  <!-- /Start your project here-->
+
+  <!-- SCRIPTS -->
+  <!-- JQuery -->
+  <script type="text/javascript" src="../home2/js/jquery-3.4.0.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="../home2/js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="../home2/js/bootstrap.min.js"></script>
+  <!-- MDB core JavaScript -->
+  <script type="text/javascript" src="../home2/js/mdb.min.js"></script>
+  
+      <script src="../commonapp.js"></script>
+  
+  <script>
+  
+  $(".button-collapse").sideNav();
+
+new WOW().init();
+
+
+	
+ 
+	
+ var UserID = ""; 
+ var Email = ""; 
+ var UserData = ""; 
+ var adcontainerZZZ = document.getElementById("adcontainerZZZ"); 
+ var keywords = GetLinkVariables().keyword;
+ 
+                    if(!keywords){
+					keywords = "";
+					}
+ 
+                     var Request = new FormData(); 				 		
+					Request.append('Keyword_post',keywords);
+					Request.append('What_to_do_Post','alljoblistviewNEW');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST','../serveNew.php', true);
+					xhr.send(Request);
+					xhr.onreadystatechange = function() {
+                    if (this.readyState == 4 && this.status == 200){ 
+					
+                          var dataMain = JSON.parse(this.responseText);   
+						   
+						 
+ 				   
+						  for(var c=0;c<dataMain.length;c++){
+						 
+					      adcontainerZZZ.innerHTML = adcontainerZZZ.innerHTML + JobColumnCardUIZZZ(dataMain[c]); 
+						  }
+						 
+						   
+					      
+                       }       
+                    };  
+					
+		
+ 
+
+   
+ 	
+	 
+ 
+	 
+	 
+    CreateNot_LOGGED_IN_Menu();
+	CreateFooter();
+	 
+	
+	   document.getElementById("Main_head_Title").innerHTML = "Find jobs related to your interest"; 
+	   document.title = "Find jobs related to your interest | Hirekoro.com";
+ 
+	
+
+function JobColumnCardUIZZZ(OB){
+	
+	var id = OB.jobid;
+	var title = OB.title;
+	var Budget = OB.budget;
+    var local = OB.location;
+	var description = OB.description;
+	
+	var str =   "<div class='card m-3 col-4'>"
+              +"<div class='card-body'>"
+               + "<h5 class='card-title'>"+title+"</h5>"
+                	+  "<h6 class='card-subtitle mb-2 text-danger'>Price : "+Budget+"৳</h6>"
+                 +   "<p class='card-text'>Description : "+description+"</p>"
+                  +    "<a href='jobadfullview.html?id="+id+"' class='card-link'>View Job</a>" 
+				   +   " </div>" 
+            +"</div>";
+	
+	
+	return str;
+	
+}
+
+
+function searmyjobs(){
+
+   var searbo = document.getElementById("searbo");
+   location.replace("../LoginPage/alljoblistview.html?keyword="+searbo.value);
+
+}
+  
+  </script>
+  
+  
+  
+</body>
+
+</html>

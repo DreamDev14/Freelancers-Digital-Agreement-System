@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <title></title>
+  
+  
+  <link href="../home2/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  
+  <!-- Bootstrap core CSS -->
+  <link href="../home2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Material Design Bootstrap -->
+  <link href="../home2/css/mdb.min.css" rel="stylesheet">
+  <!-- Your custom styles (optional) -->
+  <link href="../home2/css/style.css" rel="stylesheet">
+     <link href="../older/css/app.css" rel="stylesheet" type="text/css">
+    <script src="../older/js/firebase.js"></script>
+  <script src="../older/js/firebase-firestore.js"></script>  
+  <script src="../older/js/config.js"></script>  
+   
+    <link rel="stylesheet" href="../older/css/app.css" />
+  
+  
+</head>
+ 
+
+<body class='animated fadeIn fixed-sn white-skin'>           <div id='loadermain' style='display:none;' class='gears bg-info'></div>
+
+  <!-- Start your project here-->
+ 
+    <!--Double navigation-->
+    <header>
+      <!-- Sidebar navigation -->
+      <div id="slide-out" class="side-nav fixed">
+        <ul class="custom-scrollbar">
+          <!-- Logo -->
+          <li>
+           <div class="logo-wrapper waves-light">
+              <a href="#"><img src="../img/bannerlogo2.png" class="img-fluid flex-center"></a>
+            </div>
+          </li>
+          <!--/. Logo --> 
+		   
+          <!-- Side navigation links -->
+          <li>
+		  
+		   <hr class="sidebar-divider my-0">
+		  
+            <ul id='CreateNot_LOGGED_IN_Menu' class="collapsible collapsible-accordion">
+			 
+
+		   </ul>
+		   
+          </li>
+          <!--/. Side navigation links -->
+        </ul>
+        <div class="sidenav-bg mask-strong"></div>
+      </div>
+      <!--/. Sidebar navigation -->
+	  
+	  
+	     <!-- Navbar -->
+      <nav class="navbar fixed-top navbar-toggleable-md navbar-expand-lg scrolling-navbar double-nav bg-primary">
+        <!-- SideNav slide-out button -->
+		
+        <div class="hambar">
+          <a href="#" data-activates="slide-out" class="button-collapse text-white pr-2 pl-2 ml-0"><i class="fas fa-bars"></i></a>
+        </div>
+        <!-- Breadcrumb-->
+        <div class="breadcrumb-dn mr-auto">
+     
+        </div>
+        <ul class="nav navbar-nav nav-flex-icons ml-auto navpad">
+		
+
+ 
+ 
+		  
+		 	       <!-- Nav Item - User Information -->
+            <li class="nav-item border border-top-0 border-bottom-0 border-right-0 ml-4">
+              <a id='myusername' class='ml-4 text-white' href=""> </a> 
+            </li>
+		  
+		  
+     
+      
+		  
+		  
+        </ul>
+      </nav>
+      <!-- /.Navbar -->
+    </header>
+    <!--/.Double navigation-->
+	
+	
+	 <!--
+	 dynamic container start-->
+	<div style='margin-top:65px;margin-bottom:50px;' class='pt-4 pb-4 dycontontainer'>
+	
+			  
+	
+	     <div class="row">
+		 
+	    
+	    <!-- Content Column -->
+            <div class="col-lg-5 mb-4">
+			
+			<div class="bg-white shadow position-relative">
+			 
+        
+              <div class="card-header py-3">
+              <h6 id='tablabel' class="m-0 font-weight-bold text-white text-center"> </h6>
+            </div>
+           
+<ul class="list-group" style='padding:10px;'>
+  <li id='stepperlabel1' class="list-group-item list-group-item-success"></li>
+  <li id='stepperlabel2' class="list-group-item list-group-item-success"></li>
+  <li id='paymentstatus' class="list-group-item list-group-item-secondary"></li>
+  <li id='spfeedback' class="list-group-item list-group-item-secondary"></li>
+  <li id='agfeedback' class="list-group-item list-group-item-secondary"></li>
+  <li id='agfeedbackcompletion' class="list-group-item list-group-item-secondary"></li> 
+</ul>		
+				
+			<br><br>	
+		   
+<div id="AggInnerUIContainer"> 			 
+			 
+<div id='lineCover' style='padding:0px 50px 50px 50px;color:white;'>
+
+<div id='line1' style='height:15px;width:50%;position:relative;' class='bg-primary z-depth-1'>
+
+<i id='line1ICON' style='position:absolute;top:0;left:0;font-size:30px;padding:13px;margin:-20px;' class='fas fa-cog bg-primary z-depth-1'></i>
+
+<div id='line2' style='height:15px;width:100%;margin-left:100%;position:relative;' class='grey z-depth-1'>
+
+<i id='line2ICON' style='position:absolute;top:0;left:0;font-size:30px;padding:13px;margin:-20px 0px 0px -25px;' class='fas fa-handshake bg-primary z-depth-1' ></i>
+
+<div id='line3' style='height:150px;width:15px;margin-left:90%;position:relative;' class='grey z-depth-1'>
+ 
+<p id='line3ICON' style='position:absolute;top:0;left:0;font-size:15px;margin:-30px;font-weight:bolder;height:80px;width:80px;border-radius:50%;text-align:center;padding-top:30px;' class='grey z-depth-1'>Payment</p>
+ 
+<i id='line3ICON2' style='z-index:1;position:absolute;bottom:0;left:0;font-size:30px;padding:13px;margin:-20px -20px -10px -20px;' class='fas fa-star grey z-depth-1'></i>
+
+
+</div>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+ 
+ <div id='line5' style='height:15px;width:50%;margin-top:110px;position:relative;' class='grey z-depth-1'>
+ 
+  <p id='line5ICON' class='grey z-depth-1' style='position:absolute;top:0;left:0;font-size:13px;margin:-30px;font-weight:bolder;height:80px;width:80px;border-radius:50%;text-align:center;padding-top:30px;'>Completed</p>
+ 
+ <div id='line4' style='height:15px;width:100%;margin-left:100%;position:relative;' class='grey z-depth-1'>
+ 
+  <i id='line4ICON' style='position:absolute;top:0;left:0;font-size:30px;padding:13px;margin:-20px 0px 0px -25px;' class='fas fa-star grey z-depth-1'></i>
+  
+
+   
+ 
+ </div>
+ 
+ 
+ </div>
+ 
+ 
+ 
+
+
+</div> 
+
+ 
+
+	<div id='HirekorocsPhone' class='text-center mt-3 mb-3'></div>
+
+
+ <div class="mb-4 text-center" style='padding:10px;'>
+                <div class="card-header py-2 border bg-light">
+                  <h6 id='bortomanObosta' class="m-0 font-weight-bold text-body"></h6>
+                </div>
+                <div class="card-body"> 
+                  <p id='currentstatus'>...</p>       
+
+
+				  
+				 </div>
+				  
+				  
+				 
+              </div>
+
+			 
+             </div>
+			 
+			 
+			 
+			
+
+            
+		   
+		   </div>
+		    
+			
+			
+			
+			
+		   
+	 
+            </div>
+			
+			
+			 <div class="col-lg-7 mb-4">
+			 
+			 <div class="bg-white shadow position-relative">
+			   <div class="mb-4">
+          
+            <div class="card-body">
+			
+				 <div id='feedcont'>
+				 
+				 
+				 </div>
+			
+              <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">  
+                  <tbody>
+                    <tr>
+                      <td id='bistarito' style='font-size:small;'> </td>
+                      <td id='maintitle' class='font-weight-bold'>...</td> 
+                    </tr>
+                    <tr>
+                      <td id='ClientNlabe' style='font-size:small;'></td>
+                      <td id='clientname' class='font-weight-bold'>...</td> 
+                    </tr>
+                    <tr>
+                      <td id='cphoneLabel' style='font-size:small;'> </td>
+                      <td id='clientphone'>...</td> 
+                    </tr>
+					<tr>
+                      <td id='sdata' style='font-size:small;'></td>
+                      <td id='servicepname' class='font-weight-bold'>...</td> 
+                    </tr>
+					<tr>
+                      <td id='servicephonelabel' style='font-size:small;'></td>
+                      <td id='servicepphone'>...</td> 
+                    </tr>
+                    <tr>
+                      <td id='schargelabel' style='font-size:small;'> </td>
+                      <td id='serviceharge' class='text-success font-weight-bold'>...</td> 
+                    </tr>     
+                    <tr>
+                      <td id='aggidlabel' style='font-size:small;'> </td>
+                      <td id='aggid'></td> 
+                    </tr> 
+                     <tr>
+                      <td id='summarylabel' style='font-size:small;'> </td>
+                      <td id='summarydet'></td> 
+                    </tr> 	 	
+                  </tbody>
+                </table>
+				
+			
+				
+				<div id='aggcancel'></div>
+				
+              </div>
+            </div>
+			
+			  
+			
+			  <div id='paymentincreaser' style='display:none;' class="card-body text-center">			  
+			<div class="input-group mb-3">
+  <input id='newprice' type="number" class="form-control" placeholder="">
+  <div class="input-group-append">
+    <button id='updatecharge' class="btn btn-success"></button> 
+  </div>
+</div>
+
+<p id='servicecupdatekorel'></p>
+
+</div>
+			
+          </div>
+			</div>
+			  
+			  
+			  
+			  
+			  
+		   	<div  class="bg-white shadow position-relative">
+ 
+              <div class="card-header grey lighten-4">
+                  <h6 class="m-0" id='commentLabel_2'> Comments</h6>
+                </div>
+		 
+           
+		    <div id='commentcon'>  
+                </div>
+				
+				<br>
+				
+	<div class='p-4'> <div id='CommentRules' class='pt-2 pb-2'></div>	     
+	  <textarea id='comdetails' class='form-control' placeholder="..." style='height:150px'></textarea>
+	 <br>
+	 <div class="btn-group">  
+		  <a id='savecombutton' class="btn btn-primary" onclick=saveComment() type="button"><span id='commentLabel'>Save</span></a>	 
+	 </div>
+	 
+		   </div>
+		   
+		   </div>	  
+			  
+	 
+			  
+			  
+	       </div>
+			
+		 
+	
+	    </div>
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	
+	</div>
+	
+	 <!--
+	 dynamic container ending-->
+	
+ 
+
+  
+  
+  <!-- Footer -->
+<footer id="CreateFooter" class="page-footer font-small blue pt-4"> 
+
+</footer>
+<!-- Footer -->
+  
+ 
+ 
+
+   
+       <a id='messageclicker' style='display:none;' class='dropdown-item' href='#' data-toggle='modal' data-target='#logoutModal2'> </a>
+					<div class='modal fade' id='logoutModal2' tabindex='-1' role='dialog' aria-labelledby='exampleModalLabel' aria-hidden='true'>
+					 <div class='modal-dialog' role='document'>
+					<div class='modal-content'>
+					<div class='modal-header'>
+					<h5 id='modalmessagetitle' class='modal-title' id='exampleModalLabel'></h5>
+					<button  class='close' type='button' data-dismiss='modal' aria-label='Close'>
+					<span aria-hidden='true'>×</span>
+					 </button>
+					</div>
+					<div id='modalmessagebody' class='modal-body text-center'></div>
+					<div class='modal-footer'>
+				    <button class='btn btn-primary' type='button' onclick=savefeedback()>Save</button>
+					<button id='modalexit' class='btn btn-danger' type='button' data-dismiss='modal'>Exit </button>
+  
+ 
+ 
+  <!-- /Start your project here-->
+
+  <!-- SCRIPTS -->
+  <!-- JQuery -->
+  <script type="text/javascript" src="../home2/js/jquery-3.4.0.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="../home2/js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="../home2/js/bootstrap.min.js"></script>
+  <!-- MDB core JavaScript -->
+  <script type="text/javascript" src="../home2/js/mdb.min.js"></script>
+  <script src="../commonapp.js"></script>
+       <link rel="stylesheet" href="../older/css/photoviewer.css"/>
+   <script src="../older/js/photoviewer.js"></script>
+  
+  <script>
+  
+  $(".button-collapse").sideNav();
+
+new WOW().init();
+
+var feedvalue = null;
+var scoreforUID = null;
+ var UserID = ""; 
+ var Email = ""; 
+ var UserData = ""; 
+ var reciverID_FirstRun = false;
+ var All_FirstRun = false;
+ var PriceValue = 0;
+ 
+ var Agg_Label_1 = "";
+ var Agg_Label_2 = "";
+ var Agg_Label_3 = "";
+ var Agg_Label_4 = "";
+ var Agg_Label_5 = "";
+ var Agg_Label_6 = "";
+ 
+ 
+ 
+ 
+ document.getElementById("newprice").oninput = function(){
+       
+	   document.getElementById("serviceharge").innerHTML = this.value +"৳"; 
+       PriceValue = this.value;
+ }
+ 
+    
+						
+			     
+
+     
+   
+     document.getElementById("bortomanObosta").innerHTML = "Current Situation";
+	 document.getElementById("bistarito").innerHTML = "Details";
+     document.getElementById("ClientNlabe").innerHTML = "Client";
+	 	document.getElementById("cphoneLabel").innerHTML = "C.Phone";
+		document.getElementById("sdata").innerHTML = "Service Provider";
+		document.getElementById("servicephonelabel").innerHTML = "S.Phone ";
+		document.getElementById("schargelabel").innerHTML = "S.Charge";
+		document.getElementById("aggidlabel").innerHTML = "Agreement ID";
+		document.getElementById("summarylabel").innerHTML = "Summary";
+		
+		
+		
+		            var Request = new FormData();
+                    Request.append('What_to_do_Post',"GetAgreeementFull");  					
+					Request.append('applicationid',GetLinkVariables().id);  
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					xhr.onreadystatechange = function() {    
+						
+                    if (this.readyState == 4 && this.status == 200) {      
+					    
+						 var data = JSON.parse(this.responseText);   
+						 
+						 console.log(data);
+     
+	 document.getElementById("HirekorocsPhone").innerHTML = "<b class='text-primary'>Call for any information : </b>";
+                       						 
+							   
+						if(!data.service){
+						   
+						  
+	 document.getElementById("maintitle").innerHTML = "<a class='text-primary' href='jobadfullview.html?id="+data.jobads.jobid+"'>"+data.jobads.title+"</a>";
+						   
+						  document.title = "Service Agreement | "+data.jobads.title;
+						  
+						   document.getElementById("clientname").innerHTML =   
+						  "<a class='text-primary' href='profile.html?id="+data.jobads.posterid.uid+"'>"+data.jobads.posterid.name+"</a>"; 
+						  
+						    document.getElementById("servicepname").innerHTML = 
+						  "<a class='text-primary' href='profile.html?id="+data.posterid.uid+"'>"+data.posterid.name+"</a>"; 
+						  
+						  var client_user = data.jobads.posterid;
+						   var service_provider = data.posterid;
+						  
+						  
+						  }else{
+						   
+     document.getElementById("maintitle").innerHTML = "<a class='text-primary' href='servicefullview.html?id="+data.service.serviceid+"'>"+data.service.title+"</a>";					 
+						   
+						  document.title = "Service Agreement | "+data.service.title;
+						  
+						  
+						  	   document.getElementById("clientname").innerHTML =   
+						  "<a class='text-primary' href='profile.html?id="+data.posterid.uid+"'>"+data.posterid.name+"</a>"; 
+						  
+						    document.getElementById("servicepname").innerHTML = 
+						  "<a class='text-primary' href='profile.html?id="+data.service.posterid.uid+"'>"+data.service.posterid.name+"</a>"; 
+						  
+						  var client_user = data.posterid;
+						   var service_provider = data.service.posterid;
+						  
+						  }
+						  
+						   
+						   
+						  document.getElementById("servicepphone").innerHTML = service_provider.phone;
+                            document.getElementById("clientphone").innerHTML =  service_provider.phone;
+						  
+						   
+						   
+						  document.getElementById("serviceharge").innerHTML = data.price+"৳";
+						  document.getElementById("aggid").innerHTML = data.applicationid;
+						  
+						  document.getElementById("summarydet").innerHTML = service_provider.name + " must complete the task given by client "+client_user.name+" and "+service_provider.name+ " will receive "+data.price+"৳  when the job is finished according to  <a class='text-primary font-weight-bold' href='../Terms.html' >Terms and Condition </a>";
+						  
+						  
+						  if(data.state == "acpted"){
+						  
+						     document.getElementById("currentstatus").innerHTML = "Payment has not been confirmed. Please complete the payment and inform the admin. <img class='mt-2' style='width:100%' src='../img/payment.jpg'>";
+						  
+						  }else if(data.state == "paid"){
+						  
+						     PaymentCompleted();
+							 
+							 if(mydata.uid == service_provider.uid){
+							  
+							    
+							     document.getElementById("currentstatus").innerHTML = "<p class='text-success'>Payment has been confirmed</p> Please complete the job and request for payment release <br><br> <a onclick=ScoreSaverModal() class='btn btn-block btn-primary'>Release my payment</a> ";
+								 scoreforUID = client_user.uid;
+								 ScoreRadioButtonsUI();
+							   
+							   
+							 
+							 }else{
+							 
+							 document.getElementById("currentstatus").innerHTML = "<p class='text-success'>Payment has been confirmed</p> Please wait until service provider completes your job";
+							 
+							 }
+						    
+						  
+						  }else if(data.state == "feed1"){
+						  
+						  PaymentCompleted();
+						  Feedback_one1();
+						  
+						  
+						   if(mydata.uid == service_provider.uid){
+							 
+					        document.getElementById("currentstatus").innerHTML = "Please wait until the client releases your payment";
+							  
+							     
+							   
+							 
+							 }else{
+							 
+							  document.getElementById("currentstatus").innerHTML = "<p class='text-danger'>Job completed!</p> Service provider has requested payment release<br><br> <a onclick=ScoreSaverModal() class='btn btn-block btn-primary'>Approve payment</a> ";
+								 scoreforUID = service_provider.uid;
+								 ScoreRadioButtonsUI();
+							 
+							 
+							 }
+						  
+						  
+						  
+						  }else if(data.state == "feed2"){
+						  
+					      PaymentCompleted();
+						  Feedback_one1();
+						  Feedback_two2();
+						  
+						  document.getElementById("currentstatus").innerHTML = "<p class='text-danger'>The agreement was completed!</p> For any needs please contact the admin via email. Thank you for using our service</p> ";
+						  
+						  }
+						  
+						   
+						 
+						  
+						  
+						    var commentcon = document.getElementById("commentcon");
+							   
+							    for(var c=0;c<data.comments.length;c++){							   
+							    
+								   commentcon.innerHTML = commentcon.innerHTML + CommentUIBasicz(data.comments[c]);
+
+                                   
+							    }
+						  
+						  
+						  
+						   
+					
+					}
+						  
+                       };  
+					   
+					   
+			
+	  
+
+			
+	
+		 
+     function ScoreSaverModal(){
+	    document.getElementById("messageclicker").click();
+	 }
+			
+    
+  
+     
+   
+	 
+	
+	function PaymentCompleted(){
+	
+	      document.getElementById("line2").className = "bg-primary z-depth-1";
+		  document.getElementById("line3ICON").className = "bg-success z-depth-1";
+		  
+		  document.getElementById("paymentstatus").className = "list-group-item list-group-item-success";
+		  document.getElementById("paymentstatus").innerHTML = Agg_Label_1;
+	    
+	
+	}
+	
+	
+ 
+	
+		function Feedback_one1(){
+	 
+		  
+	      document.getElementById("line3").className = "bg-primary z-depth-1";
+		  document.getElementById("line3ICON2").className = "fas fa-star bg-primary z-depth-1";
+		  
+	       document.getElementById("spfeedback").className = "list-group-item list-group-item-success";
+		  document.getElementById("spfeedback").innerHTML = "<i class='fas fa-star pr-2'></i>"+Agg_Label_2; 
+ 
+	}
+	
+	
+	
+		function Feedback_two2(){
+	 
+	
+	      document.getElementById("line4").className = "bg-primary z-depth-1";
+		  document.getElementById("line5").className = "bg-primary z-depth-1";
+		  document.getElementById("line4ICON").className = "fas fa-star bg-primary z-depth-1";
+		  document.getElementById("line5ICON").className = "bg-success z-depth-1";
+		  
+		    document.getElementById("agfeedback").className = "list-group-item list-group-item-success";
+		  document.getElementById("agfeedback").innerHTML = "<i class='fas fa-star pr-2'></i>" + Agg_Label_3;  
+		  
+		  
+		  document.getElementById("agfeedbackcompletion").className = "list-group-item list-group-item-success";
+		  document.getElementById("agfeedbackcompletion").innerHTML = Agg_Label_4;
+	     
+	    
+	
+	}
+	
+	
+	
+	
+	
+ 
+	 function ScoreRadioButtonsUI(){
+	 
+	   
+	   document.getElementById("modalmessagebody").innerHTML = "Give a score the service provider<br><br>"+
+	   "<div class='custom-control custom-radio'>"+
+	   "<input value='5' type='radio' class='custom-control-input' id='defaultGroupExample5' name='groupOfDefaultRadios'>"+
+	   "<label class='custom-control-label' for='defaultGroupExample5'>Score 5</label>"+
+	   "</div>"+
+	   "<div class='custom-control custom-radio'>"+
+	   "<input value='4' type='radio' class='custom-control-input' id='defaultGroupExample4' name='groupOfDefaultRadios'>"+
+	   "<label class='custom-control-label' for='defaultGroupExample4'>Score 4</label>"+
+	   "</div>"+
+	    "<div class='custom-control custom-radio'>"+
+	   "<input value='3' type='radio' class='custom-control-input' id='defaultGroupExample3' name='groupOfDefaultRadios'>"+
+	   "<label class='custom-control-label' for='defaultGroupExample3'>Score 3</label>"+
+	   "</div>"+
+	    "<div class='custom-control custom-radio'>"+
+	   "<input value='2' type='radio' class='custom-control-input' id='defaultGroupExample2' name='groupOfDefaultRadios'>"+
+	   "<label class='custom-control-label' for='defaultGroupExample2'>Score 2</label>"+
+	   "</div>"+
+	    "<div class='custom-control custom-radio'>"+
+	   "<input value='1' type='radio' class='custom-control-input' id='defaultGroupExample1' name='groupOfDefaultRadios'>"+
+	   "<label class='custom-control-label' for='defaultGroupExample1'>Score 1</label>"+
+	   "</div>"+	   
+	   ""+
+	   ""+
+	   "";
+	  
+	 
+	     for (var c=1;c<6;c++){
+		  
+		     document.getElementById("defaultGroupExample"+c).oninput = function(){
+			 
+			      feedvalue = this.value;
+				  
+			 }
+		 
+		 
+		 }
+	 
+	 
+	 
+	 }
+	
+	
+	  function savefeedback(){
+	  
+	     if(!feedvalue){
+		     alert("You haven't selected any score!");
+			 return;
+		 }
+	  
+	   
+	  
+	                var Request = new FormData();      
+					Request.append('applicationid',GetLinkVariables().id); 
+					Request.append('score_post',feedvalue); 
+					Request.append('UID_Score',scoreforUID);  
+					Request.append('What_to_do_Post','SaveFeedBack');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					xhr.onreadystatechange = function() { 
+						
+                    if (this.readyState == 4 && this.status == 200) {
+					
+					console.log(this.responseText);
+					 
+					          if(this.responseText.includes("feedbacksaved")){
+							  
+							       alert("Your feedback was Saved! Reloading page");
+							       location.reload();
+							  
+							  }
+						  
+							 }
+							 
+							 
+					  
+                       };  
+	  
+	  
+	  }
+ 
+  
+    CreateNot_LOGGED_IN_Menu();
+	CreateFooter();
+
+ 
+  
+   document.getElementById("tablabel").innerHTML = "Service Agreement"; 
+   
+      document.getElementById("stepperlabel1").innerHTML = "<i  class='fas fa-cog pr-2'></i>Service is booked";
+    document.getElementById("stepperlabel2").innerHTML = "<i class='fas fa-handshake pr-2'></i> Agreement Created";
+	document.getElementById("paymentstatus").innerHTML = "Payment still pending";
+  document.getElementById("spfeedback").innerHTML = "<i  class='fas fa-star pr-2'></i>No Service provider feedback";
+  document.getElementById("agfeedback").innerHTML = "<i class='fas fa-star pr-2'></i>No Client feedback";
+  document.getElementById("agfeedbackcompletion").innerHTML = "Agreement completion pending";
+   
+    
+  document.getElementById("updatecharge").innerHTML = "Update";
+   document.getElementById("newprice").placeholder = "Update service charge";
+  document.getElementById("servicecupdatekorel").innerHTML = "[ When the service charge is updated client is notified  ]";
+  
+  Agg_Label_1 = "Payment Completed";
+  Agg_Label_2 = "Service provider gave feedback";
+  Agg_Label_3 = "Client gave feedback";
+  Agg_Label_4 = "Agreement Completed "; 
+ 
+
+  
+  
+  
+  function saveComment(){
+	   
+	                var commonID = GetLinkVariables().id;
+					var Comment = document.getElementById("comdetails").value;
+					var Userid = mydata.uid;
+					
+					if(!Userid){
+					
+					     confirm("You need to login first!");
+					   return;
+					}
+					
+					if(!Comment || Comment.length < 2){
+					
+					     confirm("Your comment is too short!");
+					   return;
+					}
+					
+					if(!commonID || commonID.length < 5){
+					
+					     confirm("Something went wrong try again later!");
+					   return;
+					}
+	   
+	    
+	    
+	                var Request = new FormData();      
+					Request.append('CommonID',GetLinkVariables().id); 
+					Request.append('COMMENT_post',Comment); 
+					Request.append('UID_post',mydata.uid); 
+					Request.append('What_to_do_Post','SAVECOMMENT');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					xhr.onreadystatechange = function() { 
+						
+                    if (this.readyState == 4 && this.status == 200) {
+					 
+					          if(this.responseText.includes("SavedComment")){
+							  
+							       location.reload();
+							  
+							  }
+						  
+							 }
+							 
+							 
+					  
+                       };  
+  
+	       
+	   
+	   }
+
+   function CommentUIBasicz(ob){
+		 
+		 var posterid = ob.posterid;
+		 var comment = ob.comment;
+		 
+		  
+		   var comUI = "<div class='card shadow-none border'>"+
+                          "<div class='card-body'>"+
+                             "<a href='profile.html?id="+posterid.uid+"'>"+posterid.name+"</a>"+ 
+                                " <p class='card-text ml-1'>"+comment+"</p>"+ 
+                          "</div>"+
+                          "</div>";
+		 
+		 return comUI;
+		 
+		 
+		 }
+  </script>
+  
+  
+  
+</body>
+
+</html>

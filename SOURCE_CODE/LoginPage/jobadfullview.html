@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <title></title>
+  
+  
+  <link href="../home2/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  
+  <!-- Bootstrap core CSS -->
+  <link href="../home2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Material Design Bootstrap -->
+  <link href="../home2/css/mdb.min.css" rel="stylesheet">
+  <!-- Your custom styles (optional) -->
+  <link href="../home2/css/style.css" rel="stylesheet">
+   <link rel="stylesheet" href="../older/css/app.css" />
+    <script src="../older/js/firebase.js"></script>
+  <script src="../older/js/firebase-firestore.js"></script>  
+  <script src="../older/js/config.js"></script> 
+ 
+  
+</head>
+
+
+ <style>
+    
+
+.thumbnail {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+}
+.thumbnail img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 100%;
+  width: auto;
+  -webkit-transform: translate(-50%,-50%);
+      -ms-transform: translate(-50%,-50%);
+          transform: translate(-50%,-50%);
+}
+  
+  
+  </style>
+ 
+
+<body class='animated fadeIn fixed-sn white-skin'>           <div id='loadermain' style='display:none;' class='gears bg-info'></div>
+
+  <!-- Start your project here-->
+ 
+  <!--Double navigation-->
+    <header>
+      <!-- Sidebar navigation -->
+      <div id="slide-out" class="side-nav fixed">
+        <ul class="custom-scrollbar">
+          <!-- Logo -->
+          <li>
+           <div class="logo-wrapper waves-light">
+              <a href="#"><img src="../img/bannerlogo2.png" class="img-fluid flex-center"></a>
+            </div>
+          </li>
+          <!--/. Logo --> 
+		   
+          <!-- Side navigation links -->
+          <li>
+		  
+		   <hr class="sidebar-divider my-0">
+		  
+            <ul id='CreateNot_LOGGED_IN_Menu' class="collapsible collapsible-accordion">
+			 
+
+		   </ul>
+		   
+          </li>
+          <!--/. Side navigation links -->
+        </ul>
+        <div class="sidenav-bg mask-strong"></div>
+      </div>
+      <!--/. Sidebar navigation -->
+	  
+	  
+	  
+       <!-- Navbar -->
+      <nav class="navbar fixed-top navbar-toggleable-md navbar-expand-lg scrolling-navbar double-nav bg-primary">
+        <!-- SideNav slide-out button -->
+		
+        <div class="hambar">
+          <a href="#" data-activates="slide-out" class="button-collapse text-white pr-2 pl-2 ml-0"><i class="fas fa-bars"></i></a>
+        </div>
+        <!-- Breadcrumb-->
+        <div class="breadcrumb-dn mr-auto">
+     
+        </div>
+        <ul class="nav navbar-nav nav-flex-icons ml-auto navpad">
+		
+
+ 
+ 
+		  
+		 	       <!-- Nav Item - User Information -->
+            <li class="nav-item border border-top-0 border-bottom-0 border-right-0 ml-4">
+              <a id='myusername' class='ml-4 text-white' href=""> </a> 
+            </li>
+		  
+		  
+     
+      
+		  
+		  
+        </ul>
+      </nav>
+      <!-- /.Navbar -->
+    </header>
+    <!--/.Double navigation-->
+	
+	
+	
+	 <!--
+	 dynamic container start-->
+	<div style='margin-top:65px;margin-bottom:50px;' class='pt-4 pb-4 dycontontainer'>
+	
+	 	   
+		  
+		  	     <div class="d-sm-flex align-items-center justify-content-between mb-4 ml-3">
+            <h4 id='servicename' class="h4 mb-0 text-gray-800"></h4> 
+          </div>
+	
+	     <div class="row">
+
+		   <!-- Content Column -->
+            <div class="col-lg-6 mb-4">
+			
+			<div class="bg-white shadow position-relative">
+			
+			<p id='cornerLabel' class='font-weight-bold bg-success text-white text-center' style='position:absolute;top:0;right:0;padding:10px;width:80px;'> </p>
+			  
+               <a id='servicePprofileLink' class="dropdown-item align-items-center"><br>
+                  <div class="dropdown-list-image mr-3">
+                  </div>
+                  <div class="font-weight-bold">
+                    <div id='servicePname' class="text-truncate">......</div> 
+                  </div>
+                </a>
+		   
+		    
+
+            <div style='padding:20px;'>
+			
+			 
+
+              <div class="card mb-4 shadow-none border"> 
+                <div class="card-body"> 
+                  <p id='servicedes'>....</p>
+                   
+				   <p id='servicePaddress'></p>
+				   
+				    <div id='ImageContainer'></div>
+				   
+                </div>
+              </div>
+			  
+			  
+			   <div class='BudgetView'>
+			
+			<div id='budgetLabel' class='icon'></div>
+			
+			<div id='priceB' class='budgettext'>...</div>
+			
+			</div>
+			 
+			
+			<a id='applybut' class='btn btn-block btn-primary btn-rounded waves-effect btn-lg mt-4'>...</a>
+			
+		 
+           
+		    </div>
+		   
+		   </div>
+		   
+		   <br> 
+		   
+		   <div id='feedcon' class="bg-white shadow position-relative">
+ 
+              <div class="card-header grey lighten-4">
+                  <h6 id='applicantsLabel' class="m-0 text-center"></h6>
+                </div>
+		  
+		    <div id='offercon'>
+			
+			</div>
+		   
+		   
+		   </div>
+		     <br> 
+		   
+		   	
+		   
+		   
+		    
+		   
+            </div>
+			
+			
+ 
+			
+	
+		   
+		   	
+			 <div class="col-lg-6 mb-4">
+			
+			
+             	<div  class="bg-white shadow position-relative">
+ 
+              <div class="card-header grey lighten-4">
+                  <h6 class="m-0" id='commentLabel_2'> </h6>
+                </div>
+		 
+           
+		    <div id='commentcon'> 
+                </div>
+				
+				<br>
+				
+	<div class='p-4'> <div id='CommentRules' class='pt-2 pb-2'></div>	     
+	  <textarea id='comdetails' class='form-control' placeholder="..." style='height:150px'></textarea>
+	 <br>
+	 <div class="btn-group">  
+		  <a id='savecombutton' class="btn btn-primary" onclick=saveComment() type="button"><span id='commentLabel'></span></a>	 
+	 </div>
+	 
+		   </div>
+		   
+		   </div>
+
+          
+	  
+	  
+	  
+			 </div>
+
+         
+		 
+		 
+	
+	            
+	
+	
+	    </div>
+
+
+	
+	</div>
+	
+	 <!--
+	 dynamic container ending-->
+	
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- Footer -->
+<footer id="CreateFooter" class="page-footer font-small blue pt-4"> 
+
+</footer>
+<!-- Footer -->
+  
+  
+  
+  
+  
+  
+  
+ 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+  <!-- /Start your project here-->
+
+  <!-- SCRIPTS -->
+  <!-- JQuery -->
+  <script type="text/javascript" src="../home2/js/jquery-3.4.0.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="../home2/js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="../home2/js/bootstrap.min.js"></script>
+  <!-- MDB core JavaScript -->
+  <script type="text/javascript" src="../home2/js/mdb.min.js"></script>
+  
+      <script src="../commonapp.js"></script>
+    <link rel="stylesheet" href="../older/css/photoviewer.css" />
+   <script src="../older/js/photoviewer.js"></script>
+   
+   
+  <script>
+  
+  $(".button-collapse").sideNav();
+
+new WOW().init();
+
+
+	
+ 	
+ var UserID = ""; 
+ var Email = ""; 
+ var UserData = ""; 
+ var data = null;
+ 
+  var FileAr = []; 
+  
+  
+  var data = null;
+  
+  
+                    var Request = new FormData();      
+					Request.append('Job_ID',GetLinkVariables().id); 
+					Request.append('What_to_do_Post','jobadfullview');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					xhr.onreadystatechange = function() { 
+						
+                    if (this.readyState == 4 && this.status == 200) {
+						 
+		                       data = JSON.parse(this.responseText);    console.log(data);
+							   
+							     document.title = data.title ;	
+							   
+							   document.getElementById("servicename").innerHTML = data.title;
+							   document.getElementById("servicedes").innerHTML = data.description;
+							   document.getElementById("servicePaddress").innerHTML = "Address : "+data.location;
+	      				       document.getElementById("priceB").innerHTML = data.budget+"৳"; 
+							    document.getElementById("servicePprofileLink").href = "profile.html?id="+data.posterid.uid;
+							   document.getElementById("servicePname").innerHTML = data.posterid.name;
+							   
+							   
+							    var commentcon = document.getElementById("commentcon");
+							   
+							    for(var c=0;c<data.comments.length;c++){							   
+							    
+								   commentcon.innerHTML = commentcon.innerHTML + CommentUIBasicz(data.comments[c]);
+
+                                   
+							    }
+								
+								
+							    var offercon = document.getElementById("offercon");
+							   
+							    for(var c=0;c<data.applications.length;c++){							   
+							    
+								   offercon.innerHTML = offercon.innerHTML + ApplicationsUIBasicz(data.applications[c]); 
+								   
+							   
+							   }
+							   
+							   
+							   var applybut = document.getElementById("applybut"); 
+							   document.getElementById("applybut").innerHTML = "Send Application"; 
+							   
+							   if(!mydata || mydata.uid == data.posterid.uid || !mydata.uid){
+							   
+							        applybut.className = "d-none"; 
+									
+							   }else{
+							      
+								  applybut.href = "JobApplicationForm.html?id="+data.jobid;
+							   
+							   }
+	      						  
+									  
+							   
+							 }
+							 
+							 
+					  
+                       };  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+   
+	 
+	   
+	  
+  
+	 
+    CreateNot_LOGGED_IN_Menu();
+	CreateFooter();
+ 
+	 
+	   document.getElementById("commentLabel").innerHTML = "comment";
+	   document.getElementById("commentLabel_2").innerHTML = "Comments";
+	   document.getElementById("applicantsLabel").innerHTML = "People applied for this job"; 
+	   document.getElementById("budgetLabel").innerHTML = "BUDGET ";
+	   document.getElementById("cornerLabel").innerHTML = "JOB ";
+	   
+	   
+	   function saveComment(){
+	   
+	                var commonID = GetLinkVariables().id;
+					var Comment = document.getElementById("comdetails").value;
+					var Userid = mydata.uid;
+					
+					if(!Userid){
+					
+					     confirm("You need to login first!");
+					   return;
+					}
+					
+					if(!Comment || Comment.length < 2){
+					
+					     confirm("Your comment is too short!");
+					   return;
+					}
+					
+					if(!commonID || commonID.length < 5){
+					
+					     confirm("Something went wrong try again later!");
+					   return;
+					}
+	   
+	    
+	    
+	                var Request = new FormData();      
+					Request.append('CommonID',GetLinkVariables().id); 
+					Request.append('COMMENT_post',Comment); 
+					Request.append('UID_post',mydata.uid); 
+					Request.append('What_to_do_Post','SAVECOMMENT');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					xhr.onreadystatechange = function() { 
+						
+                    if (this.readyState == 4 && this.status == 200) {
+					 
+					          if(this.responseText.includes("SavedComment")){
+							  
+							       location.reload();
+							  
+							  }
+						  
+							 }
+							 
+							 
+					  
+                       };  
+  
+	       
+	   
+	   }
+	     
+		 
+		 
+		 
+		 function CommentUIBasicz(ob){
+		 
+		 var posterid = ob.posterid;
+		 var comment = ob.comment;
+		 
+		  
+		   var comUI = "<div class='card shadow-none border'>"+
+                          "<div class='card-body'>"+
+                             "<a href='profile.html?id="+posterid.uid+"'>"+posterid.name+"</a>"+ 
+                                " <p class='card-text ml-1'>"+comment+"</p>"+ 
+                          "</div>"+
+                          "</div>";
+		 
+		 return comUI;
+		 
+		 
+		 }
+		 
+		 
+		 
+	    function ApplicationsUIBasicz(ob){
+		 
+		 var posterid = ob.posterid;
+		 var comment = ob.description;
+		 var price = ob.price;
+		 
+		 if(!mydata || !mydata.uid || mydata.uid == ob.posterid.uid){
+		 
+		    var accptbutton = "";
+		 
+		 }else{
+		 
+		     if(ob.state == "applied"){
+			 
+			 var accptbutton = "<button class='btn btn-sm btn-success float-right' onclick=acceptApplicationOnclick('"+ob.applicationid+"','"+ob.state+"')>Accept</button>";
+			 
+			 }else{
+			 
+			 var accptbutton = "<a class='btn btn-sm btn-primary float-right' href='agreementfullview.html?id="+ob.applicationid+"'>Accepted</a>";
+			 
+			 
+			 }
+		 
+		 }
+		 
+		  
+		   var comUI = "<div class='card shadow-none border'>"+
+                          "<div class='card-body'>"+
+                             "<a href='profile.html?id="+posterid.uid+"'>"+posterid.name+"</a>"+ 
+                                " <p >"+comment+"</p>"+ 
+								" <h6 class='mt-1 text-danger font-weight-bold'>"+price+"৳</h6> "+ accptbutton +
+                          "</div>"+
+                          "</div>";
+		 
+		 return comUI;
+		 
+		 
+		 }
+		 
+		 
+		 
+		 function acceptApplicationOnclick(id,state){
+		 
+		 
+		 
+		   var acc = confirm("Are you sure you want to accept this application?");
+		   
+		   if(acc){
+		   
+		   
+		    if(state == "applied"){
+			
+			
+			        var Request = new FormData();    		
+					Request.append('applicationid',id);   
+					Request.append('What_to_do_Post','AcceptApplication');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					xhr.onreadystatechange = function() { 
+						
+                    if (this.readyState == 4 && this.status == 200) {
+					 
+					            if(this.responseText.includes("gotaccepted")){
+							  
+							       	    window.location.href = "agreementfullview.html?id="+id;
+							  
+							    }
+						  
+							 }
+							 
+							 
+					  
+                       };  
+			
+			
+			}else{
+			
+			  window.location.href = "agreementfullview.html?id="+id;
+			
+			}
+		   
+		   } 
+		  
+		 
+		 }
+		 
+		  
+  
+  </script>
+  
+  
+  
+</body>
+
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+       
+
+
+  <title>Admin Panel </title>
+  
+  
+  <link href="../home2/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  
+  <!-- Bootstrap core CSS -->
+  <link href="../home2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Material Design Bootstrap -->
+  <link href="../home2/css/mdb.min.css" rel="stylesheet">
+  <!-- Your custom styles (optional) -->
+  <link href="../home2/css/style.css" rel="stylesheet">
+  
+  
+    <script src="../older/js/firebase.js"></script>
+  <script src="../older/js/firebase-firestore.js"></script>  
+  <script src="../older/js/config.js"></script> 
+  
+  
+</head>
+ 
+
+<body class='animated fadeIn fixed-sn white-skin'>           <div id='loadermain' style='display:none;' class='gears bg-info'></div>
+
+  <!-- Start your project here-->
+ 
+  <!--Double navigation-->
+    <header>
+      <!-- Sidebar navigation -->
+      <div id="slide-out" class="side-nav fixed">
+        <ul class="custom-scrollbar">
+          <!-- Logo -->
+          <li>
+           <div class="logo-wrapper waves-light"> 
+            </div>
+          </li>
+          <!--/. Logo --> 
+		   
+          <!-- Side navigation links -->
+          <li>
+		  
+		   <hr class="sidebar-divider my-0">
+		  
+            <ul id='CreateNot_LOGGED_IN_Menu' class="collapsible collapsible-accordion">
+			 
+
+		   </ul>
+		   
+          </li>
+          <!--/. Side navigation links -->
+        </ul>
+        <div class="sidenav-bg mask-strong"></div>
+      </div>
+      <!--/. Sidebar navigation -->
+	  
+	  
+	  
+      <!-- Navbar -->
+      <nav class="navbar fixed-top navbar-toggleable-md navbar-expand-lg scrolling-navbar double-nav bg-primary">
+        <!-- SideNav slide-out button -->
+		
+        <div class="hambar">
+          <a href="#" data-activates="slide-out" class="button-collapse text-white pr-2 pl-2 ml-0"><i class="fas fa-bars"></i></a>
+        </div>
+        <!-- Breadcrumb-->
+        <div class="breadcrumb-dn mr-auto">
+     
+        </div>
+        <ul class="nav navbar-nav nav-flex-icons ml-auto navpad">
+		
+
+ 
+ 
+		  
+		 	       <!-- Nav Item - User Information -->
+            <li class="nav-item border border-top-0 border-bottom-0 border-right-0 ml-4">
+              <a id='myusername' class='ml-4 text-white' href=""> </a> 
+            </li>
+		  
+		  
+     
+      
+		  
+		  
+        </ul>
+      </nav>
+      <!-- /.Navbar -->
+    </header>
+    <!--/.Double navigation-->
+	
+	
+	
+	 	 <!--
+	 dynamic container start-->
+	<div style='margin-top:65px;margin-bottom:50px;' class='pt-4 pb-4 dycontontainer'>
+	
+	<div class="table-responsive">
+	 <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+		<th>State</th>
+      </tr>
+    </thead>
+    <tbody id='tbody'>
+     
+ 
+	  
+	  
+    </tbody>
+  </table>
+	</div>
+
+	
+	</div>
+	
+	 <!--
+	 dynamic container ending-->
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- Footer -->
+<footer id="CreateFooter" class="page-footer font-small blue pt-4"> 
+
+</footer>
+<!-- Footer -->
+  
+  
+  
+  
+  
+  
+  
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+  <!-- /Start your project here-->
+
+  <!-- SCRIPTS -->
+  <!-- JQuery -->
+  <script type="text/javascript" src="../home2/js/jquery-3.4.0.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="../home2/js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="../home2/js/bootstrap.min.js"></script>
+  <!-- MDB core JavaScript -->
+  <script type="text/javascript" src="../home2/js/mdb.min.js"></script>
+  
+      <script src="../commonapp.js"></script>
+  
+  <script>
+  
+  $(".button-collapse").sideNav();
+
+new WOW().init();
+
+ 
+			var state1 = "Application accepted pending payment";	
+            var state2 = "Payment successful pending work submission";
+var state3 = "Work submitted pending client's approval";
+var state4 = "Work Completed"; 	
+ 
+	 
+	 
+    CreateNot_LOGGED_IN_Menu("../LoginPage/");
+	CreateFooter();
+	
+	                var Request = new FormData();       
+					Request.append('What_to_do_Post','AdminPanel');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					xhr.onreadystatechange = function() { 
+						
+                    if (this.readyState == 4 && this.status == 200) {
+						 //console.log(this.responseText);
+		                       var data = JSON.parse(this.responseText);    
+							   console.log(data);	   
+							   
+							   
+							   for(var c=0;c<data.length;c++){
+							    
+							      document.getElementById("tbody").innerHTML = document.getElementById("tbody").innerHTML
+								  + "<tr><td><a target='_blank' rel='noopener noreferrer' href='../LoginPage/agreementfullview.html?id="+data[c].applicationid+"'>"+data[c].applicationid+"</a></td><td>"+CreateSelectElement(data[c])+ "</td></tr>";
+						 
+					        }
+			
+                           }
+                       };  
+  
+       
+	   
+	   
+	   
+	   
+	   function ApplicationStateTxt(s){
+	       
+		   
+		   if(s=="acpted"){
+		   
+		      s= state1;
+		   
+		   }else if(s==state1){
+		   
+		    s= "acpted";
+		   
+		   }else if(s=="paid"){
+		   
+		    s= state2;
+		   
+		   }else if(s==state2){
+		   
+		    s= "paid";
+		   
+		   }else if(s=="feed1"){
+		   
+		    s= state3;
+		   
+		   }else if(s==state3){
+		   
+		    s= "feed1";
+		   
+		   }else if(s=="feed2"){
+		   
+		    s= state4;
+		   
+		   }else if(s==state4){
+		   
+		    s= "feed2";
+		   
+		   }
+		   
+		   
+		   return s;
+	   
+	   }
+	
+	
+	
+	
+	  function CreateSelectElement(objEL){
+	  
+	     		 var str = "<select id='"+objEL.applicationid+"' class='browser-default custom-select' onchange=SelectorOnChange(this)>"
+  +"<option value='"+objEL.state+"' selected>"+ApplicationStateTxt(objEL.state)+"</option>"
+  +"<option value='"+ApplicationStateTxt(state1)+"'>"+state1+"</option>"
+  +"<option value='"+ApplicationStateTxt(state2)+"'>"+state2+"</option>"
+  +"<option value='"+ApplicationStateTxt(state3)+"'>"+state3+"</option>"
+  +"<option value='"+ApplicationStateTxt(state4)+"'>"+state4+"</option>" 
++"</select>";
+	  
+	  
+	  return str;
+	  
+	  }
+	  
+	  
+	  function SelectorOnChange(e){
+	  
+	      var state_post = e.options[e.selectedIndex].value;
+	      var applicationid = e.id; 
+		  
+		            var Request = new FormData(); 
+                    Request.append('state_post',state_post);
+                    Request.append('applicationid',applicationid);		  
+					Request.append('What_to_do_Post','StateChangeAGG');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					xhr.onreadystatechange = function() { 
+						
+                    if (this.readyState == 4 && this.status == 200) {
+						  
+		                           
+								   
+								   console.log(this.responseText);
+							   //location.reload();
+							   
+			
+                           }
+                       };  
+		  
+	  
+	  }
+	
+	 
+  </script>
+  
+  
+  
+  
+</body>
+
+</html>

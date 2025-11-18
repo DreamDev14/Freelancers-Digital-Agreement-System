@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <title> </title>
+  
+  
+  <link href="../home2/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  
+  <!-- Bootstrap core CSS -->
+  <link href="../home2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Material Design Bootstrap -->
+  <link href="../home2/css/mdb.min.css" rel="stylesheet">
+  <!-- Your custom styles (optional) -->
+  <link href="../home2/css/style.css" rel="stylesheet">
+   <link rel="stylesheet" href="../older/css/app.css" />
+    <script src="../older/js/firebase.js"></script>
+  <script src="../older/js/firebase-firestore.js"></script>  
+  <script src="../older/js/config.js"></script> 
+
+  
+</head>
+
+
+ <style>
+    
+
+.thumbnail {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+}
+.thumbnail img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 100%;
+  width: auto;
+  -webkit-transform: translate(-50%,-50%);
+      -ms-transform: translate(-50%,-50%);
+          transform: translate(-50%,-50%);
+}
+  
+  
+  </style>
+ 
+
+<body class='animated fadeIn fixed-sn white-skin'>           <div id='loadermain' style='display:none;' class='gears bg-info'></div>
+
+  <!-- Start your project here-->
+ 
+  <!--Double navigation-->
+    <header>
+      <!-- Sidebar navigation -->
+      <div id="slide-out" class="side-nav fixed">
+        <ul class="custom-scrollbar">
+          <!-- Logo -->
+          <li>
+           <div class="logo-wrapper waves-light"> 
+            </div>
+          </li>
+          <!--/. Logo --> 
+		   
+          <!-- Side navigation links -->
+          <li>
+		  
+		   <hr class="sidebar-divider my-0">
+		  
+            <ul id='CreateNot_LOGGED_IN_Menu' class="collapsible collapsible-accordion">
+			 
+
+		   </ul>
+		   
+          </li>
+          <!--/. Side navigation links -->
+        </ul>
+        <div class="sidenav-bg mask-strong"></div>
+      </div>
+      <!--/. Sidebar navigation -->
+	  
+	  
+	  
+      <!-- Navbar -->
+      <nav class="navbar fixed-top navbar-toggleable-md navbar-expand-lg scrolling-navbar double-nav bg-primary">
+        <!-- SideNav slide-out button -->
+		
+        <div class="hambar">
+          <a href="#" data-activates="slide-out" class="button-collapse text-white pr-2 pl-2 ml-0"><i class="fas fa-bars"></i></a>
+        </div>
+        <!-- Breadcrumb-->
+        <div class="breadcrumb-dn mr-auto">
+     
+        </div>
+        <ul class="nav navbar-nav nav-flex-icons ml-auto navpad">
+		
+
+
+          <!-- Nav Item - Alerts -->
+            <li class="nav-item dropdown no-arrow mx-1">
+              <a class="nav-link" id="alertsDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="fas fa-search fa-fw text-white"></i>
+              </a>
+              <!-- Dropdown - Alerts -->
+              <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in Searchmenu" aria-labelledby="alertsDropdown">
+                <div class="border border-top-0 border-right-0 border-left-0 pb-1 border-primary mt-1 mb-2 pb-2">
+                 <input id='searchdesktop' class="form-control mr-sm-2" type="text" placeholder="সার্চ করুন...   " aria-label="Search">
+                </div> 
+          <button id='searchTaskb' type="button" onclick=SearchRedirect('searchdesktop','JOB') class="btn btn-outline-success waves-effect btn-md shadow-none">কাজ</button>
+		  <button id='searchServiceb' type="button" onclick=SearchRedirect('searchdesktop','service')  class="btn btn-outline-primary waves-effect btn-md shadow-none">সার্ভিস</button>
+              </div>
+            </li>
+
+ 
+		  
+		        <!-- Nav Item - User Information -->
+            <li class="nav-item border border-top-0 border-bottom-0 border-right-0 ml-4">
+              <a id='myusername' class='ml-4 text-white' href=""> </a> 
+            </li>
+		  
+		  
+     
+      
+		  
+		  
+        </ul>
+      </nav>
+      <!-- /.Navbar -->
+    </header>
+    <!--/.Double navigation-->
+	
+	
+	
+	 <!--
+	 dynamic container start-->
+	<div style='margin-top:65px;margin-bottom:50px;' class='pt-4 pb-4 dycontontainer'>
+	
+	   <div class="row">
+	
+	            
+	
+	  <div class="col-lg-6 mb-4">
+	<!-- Card -->
+<div class="card card-cascade narrower">
+
+  <!-- Card image -->
+  <div class="view view-cascade gradient-card-header aqua-gradient"  style='height:300px'>
+
+    <!-- Title -->
+    <h2 id='Hire_label1' class="card-header-title"></h2> 
+ 
+    <a href='servicejob.html' type="button" class="btn-floating" style='height:110px;width:110px;'><i class="fas fa-users pt-4" style='font-size:70px;'></i></a>
+
+  </div>
+
+  <!-- Card content -->
+  <div class="card-body card-body-cascade text-center">
+
+   <a id='Hire_label2' type="button" href='hiringjob.html' class="btn btn-success btn-rounded waves-effect btn-lg"></a>
+
+  </div>
+
+</div>
+<!-- Card -->
+</div>
+
+
+
+
+ 	  <div class="col-lg-6 mb-4">
+	<!-- Card -->
+<div class="card card-cascade narrower">
+
+  <!-- Card image -->
+  <div class="view view-cascade gradient-card-header blue-gradient"  style='height:300px'>
+
+    <!-- Title -->
+    <h2 id='Service_label1' class="card-header-title"></h2> 
+ 
+    <a  href='hiringjob.html' type="button" class="btn-floating" style='height:110px;width:110px;'><i class="fas fa-cogs pt-4" style='font-size:70px;'></i></a>
+
+  </div>
+
+  <!-- Card content -->
+  <div class="card-body card-body-cascade text-center">
+
+   <a id='Service_label2' type="button" href='servicejob.html' class="btn btn-indigo btn-rounded  waves-effect  btn-lg"></a>
+
+  </div>
+
+</div>
+<!-- Card -->
+</div>
+
+	
+	
+	
+	
+	
+	
+	    </div>
+
+
+
+	
+	</div>
+	
+	 <!--
+	 dynamic container ending-->
+	
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- Footer -->
+<footer id="CreateFooter" class="page-footer font-small blue pt-4"> 
+
+</footer>
+<!-- Footer -->
+  
+  
+  
+  
+  
+  
+  
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+  <!-- /Start your project here-->
+
+  <!-- SCRIPTS -->
+  <!-- JQuery -->
+  <script type="text/javascript" src="../home2/js/jquery-3.4.0.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="../home2/js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="../home2/js/bootstrap.min.js"></script>
+  <!-- MDB core JavaScript -->
+  <script type="text/javascript" src="../home2/js/mdb.min.js"></script>
+  
+      <script src="../commonapp.js"></script>
+    <link rel="stylesheet" href="../older/css/photoviewer.css" />
+   <script src="../older/js/photoviewer.js"></script>
+   
+   
+  <script>
+  
+  $(".button-collapse").sideNav();
+
+new WOW().init();
+
+
+	
+ var UserID = ""; 
+ var Email = ""; 
+ var UserData = "";
+ var noticounter = document.getElementById("noticounter"); 
+ var msgcounter = document.getElementById("msgcounter"); 
+ var searchcounter = document.getElementById("searchcounter"); 
+ var reciverID_FirstRun = false;
+ var All_FirstRun = false;
+   
+    
+	 
+	   
+	  
+  
+	 
+    CreateNot_LOGGED_IN_Menu();
+	CreateFooter();
+	
+	
+
+	
+	   document.getElementById("Hire_label1").innerHTML = "Are you Hiring?";
+	   document.getElementById("Hire_label2").innerHTML = "I am Hiring";
+	   document.getElementById("Service_label1").innerHTML = "Are you giving a service?";
+	   document.getElementById("Service_label2").innerHTML = "I am giving a service";
+	   document.title = "Post a job or provide a service | Hirekoro.com";
+	
+  
+  </script>
+  
+  
+  
+</body>
+
+</html>

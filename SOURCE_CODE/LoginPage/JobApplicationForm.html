@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <title></title>
+  
+  <link href="../home2/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  
+  <!-- Bootstrap core CSS -->
+  <link href="../home2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Material Design Bootstrap -->
+  <link href="../home2/css/mdb.min.css" rel="stylesheet">
+  <!-- Your custom styles (optional) -->
+  <link href="../home2/css/style.css" rel="stylesheet">
+  
+     <link href="../older/css/app.css" rel="stylesheet" type="text/css">
+    <script src="../older/js/firebase.js"></script>
+  <script src="../older/js/firebase-firestore.js"></script>  
+  <script src="../older/js/config.js"></script>  
+   
+  
+</head>
+ 
+
+<body class='animated fadeIn fixed-sn white-skin'>      <div id='loadermain' style='display:none;' class='gears bg-info'></div>
+ 
+  <!-- Start your project here-->
+ 
+<!--Double navigation-->
+    <header>
+      <!-- Sidebar navigation -->
+      <div id="slide-out" class="side-nav fixed">
+        <ul class="custom-scrollbar">
+          <!-- Logo -->
+          <li>
+           <div class="logo-wrapper waves-light">
+              <a href="#"><img src="../img/bannerlogo2.png" class="img-fluid flex-center"></a>
+            </div>
+          </li>
+          <!--/. Logo --> 
+		   
+          <!-- Side navigation links -->
+          <li>
+		  
+		   <hr class="sidebar-divider my-0">
+		  
+            <ul id='CreateNot_LOGGED_IN_Menu' class="collapsible collapsible-accordion">
+			 
+
+		   </ul>
+		   
+          </li>
+          <!--/. Side navigation links -->
+        </ul>
+        <div class="sidenav-bg mask-strong"></div>
+      </div>
+      <!--/. Sidebar navigation -->
+	  
+	  
+	<nav class="navbar fixed-top navbar-toggleable-md navbar-expand-lg scrolling-navbar double-nav bg-primary">
+        <!-- SideNav slide-out button -->
+		
+        <div class="hambar">
+          <a href="#" data-activates="slide-out" class="button-collapse text-white pr-2 pl-2 ml-0"><i class="fas fa-bars"></i></a>
+        </div>
+        <!-- Breadcrumb-->
+        <div class="breadcrumb-dn mr-auto">
+     
+        </div>
+        <ul class="nav navbar-nav nav-flex-icons ml-auto navpad">
+		
+
+ 
+ 
+		  
+		 	       <!-- Nav Item - User Information -->
+            <li class="nav-item border border-top-0 border-bottom-0 border-right-0 ml-4">
+              <a id='myusername' class='ml-4 text-white' href=""> </a> 
+            </li>
+		  
+		  
+     
+      
+		  
+		  
+        </ul>
+      </nav>
+      <!-- /.Navbar --> 
+    </header>
+    <!--/.Double navigation-->
+	
+	
+	 <!--
+	 dynamic container start-->
+	<div style='margin-top:65px;margin-bottom:50px;' class='pt-4 pb-4 dycontontainer'>
+	
+	           <div class="row">
+		  
+		  
+		  
+		   
+			  <div class="col-lg-6 mb-4"> 
+				 
+			<div class="position-relative">	 
+				 
+      <label id='kajertitleLabel' for="title"> </label>
+	  <input id='title' class='form-control' disabled></input> 
+	  <br>
+	  <label id='bistaritolekhun' for="description"> </label>
+	  <textarea id='description' class='form-control' placeholder=".... " style='height:150px'></textarea>
+	  
+	  
+	   <br>
+      <label id='kototakadeben' for="scharge"></label>
+	  <input id='scharge'  type='number' placeholder="100৳" class='form-control'></input> 
+	<br>   
+	 
+	    	  
+ 
+        </div>
+              </div>
+				 
+                
+				
+				
+				
+		   <div class="col-lg-6 mb-4">
+				 
+					  <div class="card-header py-3 text-center text-white grey">
+                  <h6 id='previewLabel' class="m-0 font-weight-bold"> </h6>
+                </div>
+				 
+			<div class="bg-white shadow position-relative ">
+			
+			  
+                <div id='servicePprofileLink' class="align-items-center" style='padding:20px 20px 0px 20px;'> 
+                  <div class="dropdown-list-image mr-3">
+				   <h1 id='titleoninput' class="h3 mb-0"></h1>  
+                  </div> 
+                </div>
+		   
+		    
+		    
+
+            <div style='padding:20px;'>
+			
+			 
+
+                 <div class="card mb-4 shadow-none border"> 
+                <div class="card-body"> 
+                  <p id='descriptioninput'></p>
+                   
+				   
+				   <p id='locationinput'></p>
+				   
+				    <div id='ImageContainer'></div>
+				   
+                </div>
+              </div>
+			  
+			   
+			  
+			  
+			   <div class='BudgetView'>
+			
+			<div id='budgetICON' class='icon'> </div>
+			
+			<div id='priceB' class='budgettext'>100৳</div>
+			
+			</div>
+			
+			<br>
+			
+			  <button id='Sendapplication'  class='btn btn-block btn-success btn-rounded waves-effect btn-lg' onclick=Postajob(this)></button>  
+			  
+           
+		    </div>
+		   
+		   </div>
+				 
+               
+                </div>
+
+       
+	 
+		   
+		  
+		  
+
+        </div>
+        <!-- /.container-fluid -->
+	
+	</div>
+	
+	 <!--
+	 dynamic container ending-->
+	
+  
+  <!-- Footer -->
+<footer id="CreateFooter" class="page-footer font-small blue pt-4"> 
+
+</footer>
+<!-- Footer -->
+ 
+ 
+ 
+   <!-- Logout Modal-->
+  <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">আপনি কি চলে যাচ্ছেন ? আবার আসবেনতো ?</h5>
+          <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="modal-body" id="exampleModalLabel2">আপনি যদি চলে যেতে তাহলে চান  "লগ আউট" এ ক্লিক করুন | আবার আসবেন কিন্তু ! <i class="fas fa-laugh-wink text-warning h3"></i></div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" data-dismiss="modal" id="exampleModalLabel3">না</button>
+          <a class="btn btn-primary text-white" onclick='SignoutAndGoback()' id="exampleModalLabel4">লগ আউট  </a>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+ 
+ 
+ 
+  <!-- /Start your project here-->
+
+  <!-- SCRIPTS -->
+  <!-- JQuery -->
+  <script type="text/javascript" src="../home2/js/jquery-3.4.0.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="../home2/js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="../home2/js/bootstrap.min.js"></script>
+  <!-- MDB core JavaScript -->
+  <script type="text/javascript" src="../home2/js/mdb.min.js"></script>
+  
+   <script src="../commonapp.js"></script>
+  
+  <script>
+  
+  $(".button-collapse").sideNav();
+
+new WOW().init();
+
+ 
+
+toastr.options.showMethod = 'slideDown';
+toastr.options.hideMethod = 'slideUp';
+toastr.options.closeMethod = 'slideUp';
+
+ var titleError = "";
+var detailsError = "";
+var schargeError = "";
+var locationError = "";
+var SAVE_THIS_AD = "";
+
+ var UserID = ""; 
+ var Email = ""; 
+ var UserData = ""; 
+ 
+ var data = null;
+
+   
+   
+                    var Request = new FormData();     
+				    Request.append('Job_ID',GetLinkVariables().id); 
+					Request.append('What_to_do_Post','jobadfullview');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					xhr.onreadystatechange = function() { 
+						
+                    if (this.readyState == 4 && this.status == 200) {
+						 
+		                       data = JSON.parse(this.responseText);    
+							   
+							   console.log(data);
+							   
+							   document.getElementById("title").value = data.title;
+							   document.getElementById("titleoninput").innerHTML = data.title; 
+							    
+   document.title = "Apply job | "+data.title; 
+  						   
+					        document.getElementById("Sendapplication").innerHTML = SAVE_THIS_AD;	 
+							
+							
+							document.getElementById("Sendapplication").onclick = function(){
+						 						   
+							 	if(mydata || mydata.uid != data.posterid.uid){
+								
+								
+								    var xxx = confirm("Are you sure you want to send the application?");
+									
+									if(xxx){
+									
+									     Postajob(document.getElementById("Sendapplication"));
+									
+									}
+								
+								
+								}		
+
+
+                             }								
+                                  
+                            
+							   
+					 
+			
+                           }
+                       };  
+   
+   
+   
+    
+    
+        var description = document.getElementById("description"); 
+        var scharge = document.getElementById("scharge");		
+	     		
+       
+          
+         	
+		 description.oninput = function(){
+		 
+		        document.getElementById("descriptioninput").innerHTML = this.value;
+		 
+		 }
+		 
+          
+         		 
+         			 
+		 scharge.oninput = function(){
+		 
+		        document.getElementById("priceB").innerHTML = this.value+"৳";
+		 
+		 }		
+				
+	
+		 
+     
+			
+    
+     
+   
+	
+	
+	function Postajob(el){ 
+	 
+ 
+ var description = document.getElementById("description"); 
+ var scharge = document.getElementById("scharge");	
+ 
+ 
+	  
+		 
+	      if(description.value.length < 10){
+		 
+		      toastr.error(detailsError);  			    
+			   return;
+		 
+		 }
+		 
+		 
+		 
+		    if(scharge.value < 100){
+		 
+		      toastr.error(schargeError);  	   		    
+			   return;
+		 
+		   } 
+	 
+		 
+		    el.disabled = true;
+	   el.innerHTML = "<span class='spinner-border spinner-border-sm mr-2' role='status' aria-hidden='true'></span>Loading...";
+	  
+	   
+	                var Request = new FormData();     
+					Request.append('UID_post',mydata.uid); 
+                    Request.append('DESCRIPTION_post',description.value); 
+					Request.append('PRICE_post',scharge.value);  					
+					Request.append('Job_ID',data.jobid);  
+					Request.append('What_to_do_Post','PostOfferOnJOB');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					xhr.onreadystatechange = function() { 
+						
+                    if (this.readyState == 4 && this.status == 200) {
+					  
+					  
+							if(this.responseText.includes("OfferPosted")){
+							 
+							    window.location.href = "jobadfullview.html?id="+data.jobid;
+							
+							 }else if(this.responseText.includes("alreadyapplied")){
+							 
+							     alert("You already applied for this job!");
+							 
+							 }else{
+							 
+							        el.disabled = false;
+	                             el.innerHTML = SAVE_THIS_AD;
+							 
+							 }
+		                     
+			
+                           }
+                     };  
+	
+	
+	
+	
+	       
+	
+	}
+	 
+	 
+
+ 
+	 
+
+	 
+    Create_LOGGED_IN_Menu();
+	CreateFooter();
+
+ 
+	  
+        detailsError = "Your details is too short!";
+        schargeError = "Service charge not found or too low!"; 
+	 
+   
+	  
+	AddressLabelBANGLA_ENGLISH = "Address : ";
+	SAVE_THIS_AD = "SEND APPLICATION";
+	
+	document.getElementById("budgetICON").innerHTML = "SERVICE CHARGE";  
+	  
+	   document.getElementById("previewLabel").innerHTML = "PREVIEW";
+	   
+	   	document.getElementById("bistaritolekhun").innerHTML = "Explain your application/service";
+	
+			document.getElementById("kototakadeben").innerHTML = "How much will you charge the client?";
+	   
+	   document.getElementById("kajertitleLabel").innerHTML = "Job Title";
+	 
+  
+  </script>
+  
+  
+  
+</body>
+
+</html>

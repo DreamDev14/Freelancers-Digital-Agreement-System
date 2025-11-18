@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+       
+
+
+  <title> </title>
+  
+  
+  <link href="../home2/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  
+  <!-- Bootstrap core CSS -->
+  <link href="../home2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Material Design Bootstrap -->
+  <link href="../home2/css/mdb.min.css" rel="stylesheet">
+  <!-- Your custom styles (optional) -->
+  <link href="../home2/css/style.css" rel="stylesheet">
+  
+  
+    <script src="../older/js/firebase.js"></script>
+  <script src="../older/js/firebase-firestore.js"></script>  
+  <script src="../older/js/config.js"></script> 
+  
+  
+</head>
+ 
+
+<body class='animated fadeIn fixed-sn white-skin'>           <div id='loadermain' style='display:none;' class='gears bg-info'></div>
+
+  <!-- Start your project here-->
+ 
+  <!--Double navigation-->
+    <header>
+      <!-- Sidebar navigation -->
+      <div id="slide-out" class="side-nav fixed">
+        <ul class="custom-scrollbar">
+          <!-- Logo -->
+          <li>
+           <div class="logo-wrapper waves-light"> 
+            </div>
+          </li>
+          <!--/. Logo --> 
+		   
+          <!-- Side navigation links -->
+          <li>
+		  
+		   <hr class="sidebar-divider my-0">
+		  
+            <ul id='CreateNot_LOGGED_IN_Menu' class="collapsible collapsible-accordion">
+			 
+
+		   </ul>
+		   
+          </li>
+          <!--/. Side navigation links -->
+        </ul>
+        <div class="sidenav-bg mask-strong"></div>
+      </div>
+      <!--/. Sidebar navigation -->
+	  
+	  
+	  
+      <!-- Navbar -->
+      <nav class="navbar fixed-top navbar-toggleable-md navbar-expand-lg scrolling-navbar double-nav bg-primary">
+        <!-- SideNav slide-out button -->
+		
+        <div class="hambar">
+          <a href="#" data-activates="slide-out" class="button-collapse text-white pr-2 pl-2 ml-0"><i class="fas fa-bars"></i></a>
+        </div>
+        <!-- Breadcrumb-->
+        <div class="breadcrumb-dn mr-auto">
+     
+        </div>
+        <ul class="nav navbar-nav nav-flex-icons ml-auto navpad">
+		
+
+ 
+ 
+		  
+		 	       <!-- Nav Item - User Information -->
+            <li class="nav-item border border-top-0 border-bottom-0 border-right-0 ml-4">
+              <a id='myusername' class='ml-4 text-white' href=""> </a> 
+            </li>
+		  
+		  
+     
+      
+		  
+		  
+        </ul>
+      </nav>
+      <!-- /.Navbar -->
+    </header>
+    <!--/.Double navigation-->
+	
+	
+	
+	  <header class="masthead text-center text-white">
+    <div class="masthead-content">
+      <div class="container">
+        <h2 id='masthead' class="masthead-heading mb-0 font-weight-bold"></h2> 
+        <a id='roundedpi' href="../LoginPage/postajob.html" class="btn btn-indigo btn-lg rounded-pill mt-4"></a>
+      </div>
+    </div>
+    <div class="bg-circle-1 bg-circle"></div>
+    <div class="bg-circle-2 bg-circle"></div>
+    <div class="bg-circle-3 bg-circle"></div>
+    <div class="bg-circle-4 bg-circle"></div>
+  </header>
+	
+  
+  
+    <section>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 order-lg-2">
+          <div class="p-5">
+            <img class="img-fluid rounded-circle" src="../img/im1.PNG" alt="">
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <div class="p-5">
+            <h2 id='labelhead1' class="display-5 font-weight-bold"></h2>
+            <p id='labelhead2'></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  
+  
+    <section>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <div class="p-5">
+            <img class="img-fluid rounded-circle" src="../img/im2.PNG" alt="">
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="p-5">
+            <h2 id='labelhead3' class="display-5 font-weight-bold"></h2>
+            <p id='labelhead4'></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 order-lg-2">
+          <div class="p-5">
+            <img class="img-fluid rounded-circle" src="../img/im3.PNG" alt="">
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+          <div class="p-5">
+            <h2 id='labelhead5' class="display-5 font-weight-bold"></h2>
+            <p id='labelhead6'></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- Footer -->
+<footer id="CreateFooter" class="page-footer font-small blue pt-4"> 
+
+</footer>
+<!-- Footer -->
+  
+  
+  
+  
+  
+  
+  
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+  <!-- /Start your project here-->
+
+  <!-- SCRIPTS -->
+  <!-- JQuery -->
+  <script type="text/javascript" src="../home2/js/jquery-3.4.0.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="../home2/js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="../home2/js/bootstrap.min.js"></script>
+  <!-- MDB core JavaScript -->
+  <script type="text/javascript" src="../home2/js/mdb.min.js"></script>
+  
+      <script src="../commonapp.js"></script>
+  
+  <script>
+  
+  $(".button-collapse").sideNav();
+
+new WOW().init();
+
+ 
+					   
+ 
+	 
+	 
+    CreateNot_LOGGED_IN_Menu("../LoginPage/");
+	CreateFooter();
+	
+	
+	   document.title = "GET YOUR THINGS DONE ";
+	   document.getElementById("masthead").innerHTML = "FREELANCERS DIGITAL AGREEMENT SYSTEM";
+	   document.getElementById("roundedpi").innerHTML = "post an ad";
+	    document.getElementById("labelhead1").innerHTML = "WHAT DO YOU NEED POST IT";
+	   document.getElementById("labelhead2").innerHTML = "Need a logo for your new business? need a website , app , online shop? , need a writer? Photographer , video maker ? anything can be done just by posting your job ad. Hire a skilled freelancer now!";
+	   document.getElementById("labelhead3").innerHTML = "MAKE AGREEMENTS WITH PROFESSIONALS";
+	   document.getElementById("labelhead4").innerHTML = "Our agreements are a fast secure and easy way to get things done. You can pay or receive money. When a payment is made on the agreement it becomes active. <h5 class='font-weight-bold'>Why need an agreement?</h5> Our online agreements keep your money safe and protect from frauds. It creates a bond between the client and the service provider so that they both can feel safe. Both can exchange feedbacks using the agreement and payment release system is also available to the client";
+	   document.getElementById("labelhead5").innerHTML = "GET YOUR THINGS DONE AND PROVIDE FEEDBACK ";
+	   document.getElementById("labelhead6").innerHTML = "It is very important for both parties to exchange feedbacks. Feedbacks inspires a service provider to keep up the good work. And gives a huge advantage for the future clients to decide who to Hire! Without clients feedback we will not release the payment!";  
+
+	
+	 
+
+  
+  </script>
+  
+  
+  
+  
+</body>
+
+</html>

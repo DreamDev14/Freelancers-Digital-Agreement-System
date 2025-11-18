@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <title></title>
+ <script src="../LoginPage/js/jquery.min.js"></script>
+  <script src="../LoginPage/js/bootstrap.bundle.min.js"></script>
+  <link href="../LoginPage/css/bootstrap.min.css.css" rel="stylesheet">
+  
+    <script src="../older/js/firebase.js"></script>
+  <script src="../older/js/firebase-firestore.js"></script>  
+  <script src="../older/js/config.js"></script>
+  
+  <script src="../commonapp.js"></script>
+  
+  
+  
+  <style>
+  
+  :root {
+  --input-padding-x: 1.5rem;
+  --input-padding-y: 0.75rem;
+}
+
+.login,
+.image {
+  min-height: 100vh;
+}
+
+.bg-image {
+  background-image: url('../img/handshake.png');
+  background-size: cover;
+  background-position: center; 
+}
+
+.login-heading {
+  font-weight: 300;
+}
+
+.btn-login {
+  font-size: 0.9rem;
+  letter-spacing: 0.05rem;
+  padding: 0.75rem 1rem;
+  border-radius: 2rem;
+}
+
+.form-label-group {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.form-label-group>input,
+.form-label-group>label {
+  padding: var(--input-padding-y) var(--input-padding-x);
+  height: auto;
+  border-radius: 2rem;
+}
+
+.form-label-group>label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  margin-bottom: 0;
+  /* Override default `<label>` margin */
+  line-height: 1.5;
+  color: #495057;
+  cursor: text;
+  /* Match the input under the label */
+  border: 1px solid transparent;
+  border-radius: .25rem;
+  transition: all .1s ease-in-out;
+}
+
+.form-label-group input::-webkit-input-placeholder {
+  color: transparent;
+}
+
+.form-label-group input:-ms-input-placeholder {
+  color: transparent;
+}
+
+.form-label-group input::-ms-input-placeholder {
+  color: transparent;
+}
+
+.form-label-group input::-moz-placeholder {
+  color: transparent;
+}
+
+.form-label-group input::placeholder {
+  color: transparent;
+}
+
+.form-label-group input:not(:placeholder-shown) {
+  padding-top: calc(var(--input-padding-y) + var(--input-padding-y) * (2 / 3));
+  padding-bottom: calc(var(--input-padding-y) / 3);
+}
+
+.form-label-group input:not(:placeholder-shown)~label {
+  padding-top: calc(var(--input-padding-y) / 3);
+  padding-bottom: calc(var(--input-padding-y) / 3);
+  font-size: 12px;
+  color: #777;
+}
+  
+  
+  </style>
+  
+  
+<script src="../headerScript.js"></script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=306041939792855&ev=PageView&noscript=1"/></noscript>
+  
+  
+
+</head>
+
+<body>
+
+<div class="container-fluid">
+  <div class="row no-gutter">
+    <div class="d-none d-md-flex col-md-4 col-lg-6 bg-image">
+ 
+	
+	</div>
+	
+	
+    <div class="col-md-8 col-lg-6">  
+	
+	<a href='../index.html'><img style='position:absolute;height:50px;margin-left: auto;margin-right: auto;left:0;right:0;margin-top:20px;' src='../img/bannerlogo2.png'></a>
+	
+	
+	
+      <div class="login d-flex align-items-center py-5">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-9 col-lg-8 mx-auto"> 
+				   <h5 id='successM' class="login-heading mb-4"></h5> 
+	
+     
+                <div id='newpassform'>
+				
+				  <div class="form-label-group">
+                  <input type="tel" id="Phonenum" class="form-control text-center" placeholder="Phone Number : 017xxxxxxxx" required autofocus>
+                  <label for="Phonenum">Phone Number : 017xxxxxxxx</label>
+                  </div>
+			      
+                      <button id='ChangepASS' onclick=VerifyPhoneCodeNEW() class='btn btn-lg btn-primary btn-block btn-login text-uppercase font-weight-bold mb-2'>Send Verification</button> 
+					  
+               </div>		
+			  
+
+
+               <div id='newpassform2'  class='d-none'>
+				 
+				     <div class="form-label-group">
+                  <input type="password" id="newpass" class="form-control text-center" placeholder="Password" required>
+                  <label for="newpass">Password</label>
+                   </div>
+				   
+				   
+				   <div class="form-label-group">
+                  <input type="password" id="againpass" class="form-control text-center" placeholder="Again password" required>
+                  <label for="againpass">Repeat password</label>
+                   </div>
+				   
+				   <div class="form-label-group">
+                  <input type="tel" id="ifasifnon" class="form-control text-center" placeholder="934593" required autofocus>
+                  <label for="ifasifnon">PIN NUMBER : ######</label>
+                  </div>
+				   
+			      
+             <button id='ChangepASS2' onclick=AttemptChangePass() class='btn btn-lg btn-success btn-block btn-login text-uppercase font-weight-bold mb-2'>Change Password</button> 
+			 	  <br><a id='forgotlabel' href='index.html'>Login now</a>
+					  
+              </div>	
+
+			  
+			  
+			  
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+    <script>
+	
+  var phonenumberError = "";
+  var passwordError = "";
+  var passwordError2 = "";
+  var USER_NOT_EXISTS = "";
+   var toomanytrys = ""; 
+var tokenSent = ""; 
+var PIN_INVALID = ""; 
+var passChangeSuccess = "";
+	
+	
+	function VerifyPhoneCodeNEW(){
+  
+    var Phonenum = document.getElementById("Phonenum"); 
+	var successM = document.getElementById("successM");
+	successM.style.color = "black";   
+			 
+	
+	if(Phonenum.value.length < 11){	 
+	      successM.innerHTML = phonenumberError;  
+          successM.style.color = "red"; 		  
+	  return;
+	} 
+ 
+					
+				    var Request = new FormData();
+					Request.append("myphone",Phonenum.value); 
+					Request.append("What_to_do_Post", "etsdjnesxhzwaqehg");
+					var xhr = new XMLHttpRequest();
+					xhr.open("POST","../server.php", true);
+					xhr.send(Request);
+				    xhr.onreadystatechange = function() {
+                    if (this.readyState == 4 && this.status == 200) {
+					 		
+					       if(this.responseText.includes("USER NOT EXISTS")){
+						       successM.innerHTML = USER_NOT_EXISTS;  
+                               successM.style.color = "red"; 						   
+						   }else{
+						   
+						   
+						    var data = JSON.parse(this.responseText);
+							if(!data.ErrorType){
+							
+							   successM.innerHTML = tokenSent;  
+                               successM.style.color = "blue"; 							   
+							   document.getElementById("newpassform2").className = "";
+							   document.getElementById("newpassform").className = "d-none";
+							
+							
+							}else{
+							
+							   successM.innerHTML = toomanytrys + " " +  timeDifference2(new Date(data.duetime),new Date());  
+                               successM.style.color = "red"; 
+							
+							}
+						   
+						   
+						   
+						   
+						   
+						   }
+              
+         		  
+                        }
+                    };	 
+					
+					
+					
+
+
+} 
+   
+   
+   
+   
+   
+   
+   if(typeof(Storage) !== "undefined" && localStorage.getItem("lang") == "BANGLA"){
+  
+  document.title = "Hirekoro | পাসওয়ার্ড ভুলে গেছেন?";
+  document.getElementById("successM").innerHTML = "পাসওয়ার্ড চেঞ্জ করতে ফোন ভেরিফাই করতে হবে "; 
+  
+  phonenumberError = "আপনার ফোন নম্বরটি ভুল !";
+  passwordError = "আপনার পাসওয়ার্ড খুবই ছোট !";
+  passwordError2 = "আপনার পাসওয়ার্ড ম্যাচ করছে না !"; 
+  USER_NOT_EXISTS = "এই ফোন নম্বর সের কোনো একাউন্ট পাওয়া যায়নি ";
+  toomanytrys = "এই ফোন নম্বরটি সাময়িক সময় এর জন্য বন্ধ করা হয়েছে | ওয়েটিং টাইম : ";
+  tokenSent = "আপনাকে যেই পিন নম্বরটি পাঠানো হয়েছে সেটি দিয়ে আপনার নতুন পাসওয়ার্ডটি আপডেট করুন ";
+  PIN_INVALID = "আপনার পিন নম্বরটি ভুল আবার চেষ্টা করুন !";
+  passChangeSuccess = "পাসওয়ার্ডটি আপডেট হয়েছে আপনি এখন লগইন করার চেষ্টা করুন !";
+	  
+  }else{
+  
+  document.title = "Hirekoro | Forgot your password?";
+  document.getElementById("successM").innerHTML = "To change your password you must verify your phone"; 
+	
+  phonenumberError = "Your phone number is invalid!";
+  passwordError = "Your password is too short!";
+  passwordError2 = "Your password doesn't match!"; 
+  USER_NOT_EXISTS = "No account found with this phone number";
+  toomanytrys = "This phone number has been blocked wait until :";
+  tokenSent = "Please enter the pin number that was sent to you with your new password";
+  PIN_INVALID = "The PIN is invalid please try again!";
+  passChangeSuccess = "Your password was successfully changed please try to login again!";
+  
+  }
+  
+  
+                 
+function AttemptChangePass(){
+  
+    var Phonenum = document.getElementById("Phonenum");
+	var newpass = document.getElementById("newpass");
+	var againpass = document.getElementById("againpass");
+	var successM = document.getElementById("successM");
+	successM.style.color = "black";   
+			 
+	if(Phonenum.value.length < 11){	 
+	      successM.innerHTML = phonenumberError;  
+          successM.style.color = "red"; 		  
+	  return;
+	}else if(newpass.value <= 6){	 
+		   successM.innerHTML = passwordError;  
+		  successM.style.color = "red"; 
+	  return;
+	}else if(newpass.value != againpass.value){	 
+		     successM.innerHTML = passwordError2; 
+		  successM.style.color = "red"; 
+	  return;
+	} 
+	
+ 
+  
+	                var Request = new FormData();
+					Request.append("myphone",Phonenum.value); 
+					Request.append("myphonePIn",document.getElementById("ifasifnon").value); 
+					Request.append("newPass",againpass.value); 
+					Request.append("What_to_do_Post", "sehjwsrehjwsrj");
+					var xhr = new XMLHttpRequest();
+					xhr.open("POST","../server.php", true);
+					xhr.send(Request);
+				    xhr.onreadystatechange = function() {
+                    if (this.readyState == 4 && this.status == 200) {
+					 		
+					       if(this.responseText.includes("PIN_INVALID")){
+						       successM.innerHTML = PIN_INVALID;  
+                               successM.style.color = "red"; 						   
+						   }else{
+						   
+						       successM.innerHTML = passChangeSuccess;  
+                               successM.style.color = "blue"; 
+						   
+						   
+						   
+						   
+						   }
+              
+         		  
+                        }
+                    };	  
+
+
+} 
+  
+  
+	
+	</script>
+
+
+
+
+
+
+</body>
+
+</html>

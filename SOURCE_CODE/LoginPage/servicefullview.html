@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <title> </title>
+  
+  
+  <link href="../home2/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  
+  <!-- Bootstrap core CSS -->
+  <link href="../home2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Material Design Bootstrap -->
+  <link href="../home2/css/mdb.min.css" rel="stylesheet">
+  <!-- Your custom styles (optional) -->
+  <link href="../home2/css/style.css" rel="stylesheet">
+   <link rel="stylesheet" href="../older/css/app.css" />
+    <script src="../older/js/firebase.js"></script>
+  <script src="../older/js/firebase-firestore.js"></script>  
+  <script src="../older/js/config.js"></script>
+
+   
+  
+</head>
+
+
+ <style>
+    
+
+.thumbnail {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+}
+.thumbnail img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 100%;
+  width: auto;
+  -webkit-transform: translate(-50%,-50%);
+      -ms-transform: translate(-50%,-50%);
+          transform: translate(-50%,-50%);
+}
+  
+  
+  </style>
+ 
+
+<body class='animated fadeIn fixed-sn white-skin'>           <div id='loadermain' style='display:none;' class='gears bg-info'></div>
+
+  <!-- Start your project here-->
+ 
+  <!--Double navigation-->
+    <header>
+      <!-- Sidebar navigation -->
+      <div id="slide-out" class="side-nav fixed">
+        <ul class="custom-scrollbar">
+          <!-- Logo -->
+          <li>
+           <div class="logo-wrapper waves-light"> 
+            </div>
+          </li>
+          <!--/. Logo --> 
+		   
+          <!-- Side navigation links -->
+          <li>
+		  
+		   <hr class="sidebar-divider my-0">
+		  
+            <ul id='CreateNot_LOGGED_IN_Menu' class="collapsible collapsible-accordion">
+			 
+
+		   </ul>
+		   
+          </li>
+          <!--/. Side navigation links -->
+        </ul>
+        <div class="sidenav-bg mask-strong"></div>
+      </div>
+      <!--/. Sidebar navigation -->
+	  
+	  
+	  
+   <!-- Navbar -->
+      <nav class="navbar fixed-top navbar-toggleable-md navbar-expand-lg scrolling-navbar double-nav bg-primary">
+        <!-- SideNav slide-out button -->
+		
+        <div class="hambar">
+          <a href="#" data-activates="slide-out" class="button-collapse text-white pr-2 pl-2 ml-0"><i class="fas fa-bars"></i></a>
+        </div>
+        <!-- Breadcrumb-->
+        <div class="breadcrumb-dn mr-auto">
+     
+        </div>
+        <ul class="nav navbar-nav nav-flex-icons ml-auto navpad">
+		
+
+ 
+ 
+		  
+		 	       <!-- Nav Item - User Information -->
+            <li class="nav-item border border-top-0 border-bottom-0 border-right-0 ml-4">
+              <a id='myusername' class='ml-4 text-white' href=""> </a> 
+            </li>
+		  
+		  
+     
+      
+		  
+		  
+        </ul>
+      </nav>
+      <!-- /.Navbar -->
+    </header>
+    <!--/.Double navigation-->
+	
+	
+	
+	 <!--
+	 dynamic container start-->
+	<div style='margin-top:65px;margin-bottom:50px;' class='pt-4 pb-4 dycontontainer'>
+	 
+	
+	     <div class="row">
+	 
+	
+	  
+		 
+	 
+	
+	    <!-- Content Column -->
+            <div class="col-lg-6 mb-4">
+			
+			<div class="bg-white shadow position-relative pb-4">
+			
+			<div id='starb' class='font-weight-bold h5 p-3' ></div> 
+			
+			 <p id='servicename' class="font-weight-bold text-primary border p-3 m-3 h3">...</p>
+			
+			 <div class="text-center p-5">
+			 
+			 
+			 
+			 
+			 
+			   <h6 id='serviceDetailsCLabel' class="mb-4 font-weight-bold"></h6>
+ 
+      <p id='servicedes' class='text-left'>...</p>
+			 
+			 
+			 
+			 
+			 
+			 </div>
+			 
+        
+			
+			 <p id='ServiceCornerLabel' class='font-weight-bold bg-primary text-white text-center' style='position:absolute;top:0;right:0;padding:10px;width:80px;' >Service</p>
+ 
+			 
+
+			 
+		   
+		   </div>
+		    
+	 
+		   
+		   
+
+            </div>
+			
+			
+			 <div class="col-lg-6 mb-4">
+			 
+ 
+			
+			      <div class="card mb-4 shadow" >
+				  
+				  
+				  
+				  			 
+			   <!-- Nav tabs -->
+<ul class="nav nav-tabs md-tabs nav-justified info-color-dark" role="tablist">
+
+  <li class="nav-item">
+    <a class="nav-link active" data-toggle="tab" href="#panel555" role="tab">
+      <i class="fas fa-fw fa-book pr-2"></i></a>
+  </li>
+  
+  <li class="nav-item">
+    <a class="nav-link" data-toggle="tab" href="#panel666" role="tab">
+      <i class="fas fa-user pr-2"></i></a>
+  </li>
+   
+  
+  
+</ul>
+				  
+				  
+	<!-- Tab panels -->
+<div class="tab-content">
+
+  <!-- Panel 1 -->
+  <div class="tab-pane fade in show active pt-4 pb-4 pl-4 pr-4 text-center" id="panel555" role="tabpanel">
+  
+
+	  <p id='servicePaddress' class='text-danger'></p>
+	  
+	  		 <div class='BudgetView' >
+			
+			<div id='serviceCLabel' class='icon'>সার্ভিস চার্জ </div>
+			
+			<div id='priceB' class='budgettext'>...</div>
+			
+			</div>
+
+  </div>
+  <!-- Panel 1 -->
+
+  <!-- Panel 2 -->
+  <div class="tab-pane fade pt-4" id="panel666" role="tabpanel">
+
+	  
+			  	 	  <div class="text-center shadow-none" >
+                <div >
+                  <h6 id='serviceprolabel' class="m-0 font-weight-bold">সার্ভিস প্রোভাইডার </h6>
+                </div> 
+				
+				 <a id='servicePprofileLink' class="dropdown-item align-items-center p-3"> 
+                  <div class="dropdown-list-image mr-3">
+                    <img id='servicePropic' style='width:120px;' class="rounded-circle border shadow-sm" alt="" src='/images/blankuser.png'> 
+                  </div> 
+                    <div id='servicePname' class="text-primary p-2 font-weight-bold">...</div>
+					<div id='mystars' class='font-weight-bold h2 text-warning' ></div> 
+                    <div id='lastactive' class='font-weight-bold small p-1'></div> 				
+					<div id='mytotalservices' class='font-weight-bold small p-1'></div> 
+				 <br>
+                </a>
+				
+				 
+				
+				 
+              </div>
+
+  </div>
+  <!-- Panel 2 -->
+   
+  
+
+</div>
+<!-- Tab panels -->			  
+				  
+				  
+			<div class='pb-4 pl-4 pr-4'>	 
+				    
+			    <a id ='bookingbutton' class='btn btn-block btn-primary btn-rounded waves-effect btn-lg'>Book Service</a>
+			  				
+				   
+                </div>
+				
+			</div>
+				 
+              </div>
+			  
+ 
+			  
+		
+
+
+ 
+			
+			 </div>
+			 
+			 
+
+
+
+
+
+
+
+	
+	</div>
+	
+	 <!--
+	 dynamic container ending-->
+	
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- Footer -->
+<footer id="CreateFooter" class="page-footer font-small blue pt-4"> 
+
+</footer>
+<!-- Footer -->
+  
+  
+  
+  
+  
+  
+  
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+  <!-- /Start your project here-->
+
+  <!-- SCRIPTS -->
+  <!-- JQuery -->
+  <script type="text/javascript" src="../home2/js/jquery-3.4.0.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="../home2/js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="../home2/js/bootstrap.min.js"></script>
+  <!-- MDB core JavaScript -->
+  <script type="text/javascript" src="../home2/js/mdb.min.js"></script>
+  
+      <script src="../commonapp.js"></script>
+    <link rel="stylesheet" href="../older/css/photoviewer.css" />
+   <script src="../older/js/photoviewer.js"></script>
+   
+   
+  <script>
+  
+  $(".button-collapse").sideNav();
+
+new WOW().init();
+
+
+	
+  
+                    var Request = new FormData();      
+					Request.append('ServiceID',GetLinkVariables().id); 
+					Request.append('What_to_do_Post','serviceadfullview');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					xhr.onreadystatechange = function() { 
+						
+                    if (this.readyState == 4 && this.status == 200) {
+						 
+		                       data = JSON.parse(this.responseText);    console.log(data);
+							    
+							  
+							  if(!mydata || data.posterid.uid == mydata.uid){
+							     document.getElementById("bookingbutton").className = "d-none";
+							  }
+							  
+							  document.getElementById("bookingbutton").onclick = function(){
+							  
+							       var confirmx = confirm("Are you sure you want to buy this service?");
+								   if(confirmx){
+								   
+				    var Request = new FormData();     
+					Request.append('UID_post',mydata.uid); 
+                    Request.append('DESCRIPTION_post',"Service Only"); 
+					Request.append('PRICE_post',data.price);  					
+					Request.append('CommonID',data.serviceid);  
+					Request.append('What_to_do_Post','ServiceAgreementCreate');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					xhr.onreadystatechange = function() { 
+						
+                    if (this.readyState == 4 && this.status == 200) {
+					  
+					  
+							if(this.responseText.includes("OfferPosted")){
+							
+							
+							    alert("New agreement created. Redirecting ....");
+							 
+							    window.location.href = "agreementfullview.html?id="+this.responseText.split("OfferPosted_")[1];
+							
+							 } 
+		                     
+			
+                           }
+                     };  
+	
+	
+								   
+								   }
+							   
+							  }
+							  
+							  
+							  
+							  document.title = data.title;
+							     document.getElementById("priceB").innerHTML = data.price+"৳";
+							   document.getElementById("servicename").innerHTML = data.title;
+							   document.getElementById("servicedes").innerHTML = data.description;
+							   document.getElementById("servicePname").innerHTML = data.posterid.name; 
+							  document.getElementById("servicePprofileLink").href = "profile.html?id="+data.posterid.uid;
+							  	document.getElementById("servicePaddress").innerHTML = "Address  : "+data.location;  
+								document.getElementById("mystars").innerHTML = "("+data.posterid.score+")";  
+							   
+							 }
+							 
+							 
+					  
+                       };  
+  
+  
+  
+   
+  
+  
+    
+	
+  
+	 
+    CreateNot_LOGGED_IN_Menu();
+	CreateFooter();
+	
+	
+		  
+	 
+	document.getElementById("serviceprolabel").innerHTML = "Service Provider";
+	document.getElementById("serviceCLabel").innerHTML = "Service Charge";
+	document.getElementById("serviceDetailsCLabel").innerHTML = "Service Details";
+	document.getElementById("ServiceCornerLabel").innerHTML = "Service";
+	
+	 
+
+  
+  </script>
+  
+  
+  
+</body>
+
+</html>

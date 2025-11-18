@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <title></title>
+  
+  
+  <link href="../home2/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  
+  <!-- Bootstrap core CSS -->
+  <link href="../home2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Material Design Bootstrap -->
+  <link href="../home2/css/mdb.min.css" rel="stylesheet">
+  <!-- Your custom styles (optional) -->
+  <link href="../home2/css/style.css" rel="stylesheet">
+   <link rel="stylesheet" href="../older/css/app.css" />
+    <script src="../older/js/firebase.js"></script>
+  <script src="../older/js/firebase-firestore.js"></script>  
+  <script src="../older/js/config.js"></script> 
+ 
+  
+</head>
+
+
+ <style>
+    
+
+.thumbnail {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+}
+.thumbnail img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 100%;
+  width: auto;
+  -webkit-transform: translate(-50%,-50%);
+      -ms-transform: translate(-50%,-50%);
+          transform: translate(-50%,-50%);
+}
+  
+  
+  </style>
+ 
+
+<body class='animated fadeIn fixed-sn white-skin'>           <div id='loadermain' style='display:none;' class='gears bg-info'></div>
+
+  <!-- Start your project here-->
+ 
+  <!--Double navigation-->
+    <header>
+      <!-- Sidebar navigation -->
+      <div id="slide-out" class="side-nav fixed">
+        <ul class="custom-scrollbar">
+          <!-- Logo -->
+          <li>
+           <div class="logo-wrapper waves-light">
+            </div>
+          </li>
+          <!--/. Logo --> 
+		   
+          <!-- Side navigation links -->
+          <li>
+		  
+		   <hr class="sidebar-divider my-0">
+		  
+            <ul id='CreateNot_LOGGED_IN_Menu' class="collapsible collapsible-accordion">
+			 
+
+		   </ul>
+		   
+          </li>
+          <!--/. Side navigation links -->
+        </ul>
+        <div class="sidenav-bg mask-strong"></div>
+      </div>
+      <!--/. Sidebar navigation -->
+	  
+	  
+	  
+       <!-- Navbar -->
+      <nav class="navbar fixed-top navbar-toggleable-md navbar-expand-lg scrolling-navbar double-nav bg-primary">
+        <!-- SideNav slide-out button -->
+		
+        <div class="hambar">
+          <a href="#" data-activates="slide-out" class="button-collapse text-white pr-2 pl-2 ml-0"><i class="fas fa-bars"></i></a>
+        </div>
+        <!-- Breadcrumb-->
+        <div class="breadcrumb-dn mr-auto">
+     
+        </div>
+        <ul class="nav navbar-nav nav-flex-icons ml-auto navpad">
+		
+
+ 
+ 
+		  
+		 	       <!-- Nav Item - User Information -->
+            <li class="nav-item border border-top-0 border-bottom-0 border-right-0 ml-4">
+              <a id='myusername' class='ml-4 text-white' href=""> </a> 
+            </li>
+		  
+		  
+     
+      
+		  
+		  
+        </ul>
+      </nav>
+      <!-- /.Navbar -->
+    </header>
+    <!--/.Double navigation-->
+	
+	
+	
+	 <!--
+	 dynamic container start-->
+	<div style='margin-top:65px;margin-bottom:50px;' class='pt-4 pb-4 dycontontainer'>
+	
+	     <div class="row">
+		
+
+		   
+		 
+		 <!-- Card -->
+<div class="card card-cascade wider reverse col-lg-12">
+
+  <!-- Card image -->
+  <div class="view view-cascade overlay">
+    <img class="card-img-top" src="../img/housework.jpg" alt="Card image cap">
+      <div class="mask rgba-white-slight"></div>
+  </div>
+
+  <!-- Card content -->
+  <div class="card-body card-body-cascade text-center">
+
+     <img id='servicePropic' style='width:150px;background-color: #fff;padding: 5px;margin-top:-100px;' class="rounded-circle border" alt="" src='../images/blankuser.png'> 
+
+    <!-- Title -->
+    <h4 class="card-title mt-1"><strong id='username'>...</strong></h4>
+    <!-- Subtitle -->
+    <h6 id='starb'></h6>
+  
+  <br>
+  <!-- Nav tabs -->
+<ul class="nav nav-tabs md-tabs nav-justified primary-color" role="tablist">
+
+  <li class="nav-item">
+    <a class="nav-link active" data-toggle="tab" href="#panel555" role="tab">
+      <i class="fas fa-user pr-2"></i><span id='profiletabBut' class='d-none d-md-block'></span></a>
+  </li>
+  
+    <li class="nav-item">
+    <a class="nav-link" data-toggle="tab" href="#panel9957" role="tab">
+      <i class="fas fa-handshake pr-2"></i><span id='agreemntbutton' class='d-none d-md-block'>My Agreements</span></a>
+  </li>
+  
+  <li class="nav-item">
+    <a class="nav-link" data-toggle="tab" href="#panel666" role="tab">
+      <i class="fas fa-copy pr-2"></i><span id='kajersamplelabel' class='d-none d-md-block'></span> </a>
+  </li>
+  
+    <li class="nav-item">
+    <a class="nav-link" data-toggle="tab" href="#panel777" role="tab">
+      <i class="fas fa-cogs pr-2"></i><span id='serviceTablabel' class='d-none d-md-block'></span> </a>
+  </li>
+  
+    <li class="nav-item d-none">
+    <a class="nav-link" data-toggle="tab" href="#panel1212" role="tab">
+      <i class="fas fa-money-check-alt pr-2"></i><span class='d-none d-md-block'>Earning History</span> </a>
+  </li>
+  
+  
+   <li class="nav-item">
+    <a class="nav-link" data-toggle="tab"  role="tab">
+      <i class="fas fa-power-off pr-2"></i><span id='signoutbutton' class='d-none d-md-block'>Sign Out</span></a>
+  </li>
+  
+  
+</ul>
+<!-- Nav tabs -->
+
+<!-- Tab panels -->
+<div class="tab-content">
+
+  <!-- Panel 1 -->
+  <div class="tab-pane fade in show active pt-4 text-left" id="panel555" role="tabpanel">
+  
+   <i id='starcount' class='p-2 text-white bg-warning'></i> 
+    
+	<hr>
+
+    <h4 id='activityp'>About Me <i id='editbuttonicon' class="d-none" style="font-size:20px;color:red" onclick='editbiotrigger()'></i></h4>  
+      <p id='mybio'>...</p>   	
+
+
+<div id='biotextarea' class="d-none"> 
+  <textarea class="form-control" id="mybioTextarea" rows="3"></textarea>
+  <button type="button" class="btn btn-primary" onclick=savemybio()>Save Bio</button>
+</div>
+
+<a id='verfiedtext'></a>
+
+  </div>
+  <!-- Panel 1 -->
+
+  <!-- Panel 2 -->
+  <div class="tab-pane fade pt-4" id="panel666" role="tabpanel">
+
+    <div id='worksamples' class="h3 m-2 overflow-hidden text-center"></div>    
+
+  </div>
+  <!-- Panel 2 -->
+  
+   <div class="tab-pane fade pt-4" id="panel777" role="tabpanel">
+
+    <div id='services' class="col-lg-12 mb-4"></div>
+
+  </div>
+  
+  
+  <div class="tab-pane fade pt-4" id="panel1212" role="tabpanel">
+
+    <div id='EarningHistory' class="col-lg-12 mb-4">Awayting Development</div>
+
+  </div>
+  
+  
+   <div class="tab-pane fade pt-4" id="panel9957" role="tabpanel">
+
+    <div id='myaggdiv' class="col-lg-12 mb-4 text-left"></div>
+
+  </div>
+   
+
+</div>
+<!-- Tab panels -->
+  
+  
+  
+
+  </div>
+
+</div>
+<!-- Card -->
+		 
+		 
+		 
+		 
+		  
+			
+			 
+	   
+	    
+         	
+	
+	
+	    </div>
+
+
+
+	
+	</div>
+	
+	 <!--
+	 dynamic container ending-->
+	
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- Footer -->
+<footer id="CreateFooter" class="page-footer font-small blue pt-4"> 
+
+</footer>
+<!-- Footer -->
+  
+  
+  
+  
+  
+  
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   <!-- Logout Modal-->
+  <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">আপনি কি চলে যাচ্ছেন ? আবার আসবেনতো ?</h5>
+          <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="modal-body">আপনি যদি চলে যেতে তাহলে চান  "লগ আউট" এ ক্লিক করুন | আবার আসবেন কিন্তু ! <i class="fas fa-laugh-wink text-warning h3"></i></div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" data-dismiss="modal">না</button>
+          <a class="btn btn-primary text-white" onclick='SignoutAndGoback()'>লগ আউট  </a>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+ 
+ 
+ 
+  <!-- /Start your project here-->
+
+  <!-- SCRIPTS -->
+  <!-- JQuery -->
+  <script type="text/javascript" src="../home2/js/jquery-3.4.0.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="../home2/js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="../home2/js/bootstrap.min.js"></script>
+  <!-- MDB core JavaScript -->
+  <script type="text/javascript" src="../home2/js/mdb.min.js"></script>
+  
+      <script src="../commonapp.js"></script>
+    <link rel="stylesheet" href="../older/css/photoviewer.css" />
+   <script src="../older/js/photoviewer.js"></script>
+   
+   
+  <script>
+  
+  $(".button-collapse").sideNav();
+
+new WOW().init();
+
+
+	
+ var UserID = ""; 
+ var Email = ""; 
+ var UserData = "";
+ var noticounter = document.getElementById("noticounter"); 
+ var msgcounter = document.getElementById("msgcounter"); 
+ var searchcounter = document.getElementById("searchcounter"); 
+ var reciverID_FirstRun = false;
+ var All_FirstRun = false;
+ 
+                   var Request = new FormData();      
+					Request.append('2ndUser_post',GetLinkVariables().id); 
+					Request.append('What_to_do_Post','profileview');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					xhr.onreadystatechange = function() { 
+						
+                    if (this.readyState == 4 && this.status == 200) {
+						 //console.log(this.responseText);
+		                       var data = JSON.parse(this.responseText);    
+							   console.log(data);
+
+                                 document.getElementById("starcount").innerHTML = "Profile score : "+data.score;							   
+
+                                if(sessionStorage.getItem("mysecrets").includes(data.uid)){
+								
+								console.log(sessionStorage.getItem("mysecrets"));
+								
+								document.getElementById("editbuttonicon").className = "fa fa-edit"; 
+								
+								document.getElementById("verfiedtext").href = "../phone-visible.html";
+								
+								
+								} 	
+
+
+                                if(data.userstate == "NotVerifie"){
+								
+								  document.getElementById("verfiedtext").className = "text-danger";
+								  document.getElementById("verfiedtext").innerHTML = "Account not verified";
+								
+								}else{
+								
+								   document.getElementById("verfiedtext").innerHTML = "Account verified";
+								   document.getElementById("verfiedtext").className = "text-primary";
+								   
+								}								
+							   
+							   
+							    document.title = data.name;
+								 document.getElementById("username").innerHTML = data.name; 
+								  document.getElementById("mybio").innerHTML = data.aboutme;
+								  document.getElementById("mybioTextarea").value = data.aboutme;
+								
+								
+								for(var c=0;c<data.myjobads.length;c++){
+							   
+							      document.getElementById("worksamples").innerHTML = document.getElementById("worksamples").innerHTML + JobColumnCardUIZZZ(data.myjobads[c]);
+							   
+							    }
+								
+								for(var c=0;c<data.myservicebads.length;c++){
+							   
+							      document.getElementById("services").innerHTML = document.getElementById("services").innerHTML + JobColumnCardServices(data.myservicebads[c]);
+							   
+							    }
+								
+								for(var c=0;c<data.myaggs.length;c++){
+							   
+							       var g = c + 1;
+							      document.getElementById("myaggdiv").innerHTML = document.getElementById("myaggdiv").innerHTML + g+".<a href='agreementfullview.html?id="+data.myaggs[c].applicationid+"'>"+data.myaggs[c].title+" </a><br>" ;
+							   
+							     console.log(data.myaggs[c]);
+							   
+							    }
+								
+							 
+					
+			
+                           }
+                       };  
+  
+  
+   
+    firebase.auth().onAuthStateChanged(function(user) {
+ 
+     if (user){
+	 
+	       var hLink = window.location.href;
+	   var res = hLink.replace("LoginPage", "home2");
+	   window.location.href = res;
+			
+     }  
+  
+     
+  
+    });
+	 
+	   
+	  
+  
+	 
+    CreateNot_LOGGED_IN_Menu();
+	CreateFooter();
+	
+	
+	
+	 
+	   document.getElementById("serviceTablabel").innerHTML = "My Services";  
+	   document.getElementById("kajersamplelabel").innerHTML = "My Job Ads";  
+	   document.getElementById("profiletabBut").innerHTML = "Profile";  
+	
+
+
+function JobColumnCardUIZZZ(OB){
+	
+	var id = OB.jobid;
+	var title = OB.title;
+	var Budget = OB.budget;
+    var local = OB.location;
+	var description = OB.description;
+	
+	var str =   "<div class='card m-3 col-4'>"
+              +"<div class='card-body'>"
+               + "<h5 class='card-title'>"+title+"</h5>"
+                	+  "<h6 class='card-subtitle mb-2 text-danger'>Price : "+Budget+"৳</h6>"
+                 +   "<p class='card-text'>Description : "+description+"</p>"
+                  +    "<a href='jobadfullview.html?id="+id+"' class='card-link'>View Job</a>" 
+				   +   " </div>" 
+            +"</div>";
+	
+	
+	return str;
+	
+}    
+
+
+function JobColumnCardServices(OB){
+	
+	var id = OB.serviceid;
+	var title = OB.title;
+	var Budget = OB.price;
+    var local = OB.location;
+	var description = OB.description;
+	
+	var str =   "<div class='card m-3 col-4'>"
+              +"<div class='card-body'>"
+               + "<h5 class='card-title'>"+title+"</h5>" 
+				+  "<h6 class='card-subtitle mb-2 text-danger'>Price : "+Budget+"৳</h6>"
+                 +   "<p class='card-text'>Description : "+description+"</p>"
+                  +    "<a href='servicefullview.html?id="+id+"' class='card-link'>View Service</a>" 
+				   +   " </div>" 
+            +"</div>";
+	
+	
+	return str;
+	
+}
+
+
+
+
+document.getElementById("signoutbutton").onclick = function(){
+
+   console.log("xafdas");  
+   sessionStorage.removeItem("mysecrets");location.replace("../index.html");
+   
+
+
+}
+	
+	
+	function savemybio(){
+	
+	var mybioTextarea = document.getElementById("mybioTextarea");
+	
+	    var Request = new FormData();      
+					Request.append('2ndUser_post',GetLinkVariables().id); 
+					Request.append('mybio',mybioTextarea.value);
+					Request.append('What_to_do_Post','savemybio');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					 
+	       location.reload();
+	   
+	
+	}
+	
+	
+	function editbiotrigger(){
+	
+     document.getElementById("biotextarea").className= "form-group purple-border";
+	 
+
+ 
+	
+	}
+	
+  </script>
+  
+  
+  
+</body>
+
+</html>

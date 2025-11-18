@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <title></title>
+  
+  <link href="../home2/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  
+  <!-- Bootstrap core CSS -->
+  <link href="../home2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Material Design Bootstrap -->
+  <link href="../home2/css/mdb.min.css" rel="stylesheet">
+  <!-- Your custom styles (optional) -->
+  <link href="../home2/css/style.css" rel="stylesheet">
+  
+   <link href="../older/css/app.css" rel="stylesheet" type="text/css">
+  
+    <script src="../older/js/firebase.js"></script>
+  <script src="../older/js/firebase-firestore.js"></script>  
+  <script src="../older/js/config.js"></script>   
+    
+  
+</head>
+ 
+
+<body class='animated fadeIn fixed-sn white-skin'>        <div id='loadermain' style='display:none;' class='gears bg-info'></div>
+
+  <!-- Start your project here-->
+ 
+   <!--Double navigation-->
+    <header>
+      <!-- Sidebar navigation -->
+      <div id="slide-out" class="side-nav fixed">
+        <ul class="custom-scrollbar">
+          <!-- Logo -->
+          <li>
+		  
+          </li>
+          <!--/. Logo --> 
+		   
+          <!-- Side navigation links -->
+          <li>
+		  
+		   <hr class="sidebar-divider my-0">
+		  
+            <ul id='CreateNot_LOGGED_IN_Menu' class="collapsible collapsible-accordion">
+			 
+
+		   </ul>
+		   
+          </li>
+          <!--/. Side navigation links -->
+        </ul>
+        <div class="sidenav-bg mask-strong"></div>
+      </div>
+      <!--/. Sidebar navigation -->
+	  
+	  
+	  
+     <!-- Navbar -->
+      <nav class="navbar fixed-top navbar-toggleable-md navbar-expand-lg scrolling-navbar double-nav bg-primary">
+        <!-- SideNav slide-out button -->
+		
+        <div class="hambar">
+          <a href="#" data-activates="slide-out" class="button-collapse text-white pr-2 pl-2 ml-0"><i class="fas fa-bars"></i></a>
+        </div>
+        <!-- Breadcrumb-->
+        <div class="breadcrumb-dn mr-auto">
+     
+        </div>
+        <ul class="nav navbar-nav nav-flex-icons ml-auto navpad">
+		
+
+ 
+ 
+		  
+		 	       <!-- Nav Item - User Information -->
+            <li class="nav-item border border-top-0 border-bottom-0 border-right-0 ml-4">
+              <a id='myusername' class='ml-4 text-white' href=""> </a> 
+            </li>
+		  
+		  
+     
+      
+		  
+		  
+        </ul>
+      </nav>
+      <!-- /.Navbar -->
+    </header>
+    <!--/.Double navigation-->
+	
+	
+	 <!--
+	 dynamic container start-->
+	<div style='margin-top:65px;margin-bottom:50px;' class='pt-4 pb-4 dycontontainer'>
+	
+	     <div class="row">
+	
+	           
+		  
+		   
+			  <div class="col-lg-6 mb-4"> 
+				 
+				<div class="position-relative">	  
+				 
+      <label id='kajertitleLabel' for="title"></label>
+	  <input id='title' placeholder="..." class='form-control'></input> 
+	  <br>
+	  <label id='bistaritolekhun' for="description"></label> <br>
+		<textarea id='description' style='width:100%;height:200px;'  ></textarea>
+	 
+	   <br>
+      <label id='kajerlocation' for="locationz"></label>
+	  <input id='locationz' placeholder="..." class='form-control'></input> 
+	  
+	   <br>
+      <label id='kototakadeben' for="scharge"></label>
+	  <input id='scharge'  type='number' placeholder="100৳" class='form-control'></input> 
+	<br>   
+	
+	 
+   
+ 
+              </div>
+				 
+                  </div>
+				
+				
+				
+		   <div class="col-lg-6 mb-4">
+				 
+				  <div class="card-header py-3 text-center text-white grey">
+                  <h6 id='previewLabel' class="m-0 font-weight-bold"> </h6>
+                </div>
+				 
+			<div class="bg-white shadow position-relative ">
+			
+			  
+                <div id='servicePprofileLink' class="align-items-center" style='padding:20px 20px 0px 20px;'> 
+                  <div class="dropdown-list-image mr-3">
+				  
+				     <h1 id='titleoninput' class="h3 mb-0"></h1>  
+                  </div> 
+                </div>
+		   
+		    
+
+            <div style='padding:20px;'>
+			
+			 
+
+              <div class="card mb-4 shadow-none border">
+                <div class="card-body"> 
+                  <p id='descriptioninput'></p>
+                   
+				   
+				   <p id='locationinput'></p>
+				   
+				    <div id='ImageContainer'></div>
+				   
+                </div>
+              </div>
+			  
+			   
+			  
+			  
+			   <div class='BudgetView'>
+			
+			<div id='budgetICON' class='icon'> </div>
+			
+			<div id='priceB' class='budgettext'>100৳</div>
+			
+			</div>
+			
+			<br>
+			 
+			  <button id='postadbutton' type="button" onclick=Postajob(this) class="btn btn-block btn-success btn-rounded waves-effect btn-lg"></button>
+           
+		    </div>
+		   
+		   </div>
+				 
+               
+                </div>
+
+       
+			   
+			   
+			   
+			   
+			   
+			   
+			   
+			   
+			   
+			   
+	
+	    </div>
+	
+	</div>
+	
+	 <!--
+	 dynamic container ending-->
+	
+ 
+
+   
+  <!-- Footer -->
+<footer id="CreateFooter" class="page-footer font-small blue pt-4"> 
+
+</footer>
+<!-- Footer -->
+ 
+ 
+  
+ 
+ 
+ 
+ 
+  <!-- /Start your project here-->
+
+  <!-- SCRIPTS -->
+  <!-- JQuery -->
+  <script type="text/javascript" src="../home2/js/jquery-3.4.0.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="../home2/js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="../home2/js/bootstrap.min.js"></script>
+  <!-- MDB core JavaScript -->
+  <script type="text/javascript" src="../home2/js/mdb.min.js"></script>
+  
+   <script src="../commonapp.js"></script>
+  
+  <script>  
+  $(".button-collapse").sideNav();
+
+new WOW().init();
+
+
+toastr.options.showMethod = 'slideDown';
+toastr.options.hideMethod = 'slideUp';
+toastr.options.closeMethod = 'slideUp';
+
+ 
+ var UserID = ""; 
+ var Email = ""; 
+ var UserData = "";  
+
+var titleError = "";
+var detailsError = "";
+var schargeError = "";
+var locationError = "";
+var SAVE_THIS_AD = "";
+  
+	    
+   
+ var title = document.getElementById("title"); 
+  var description = document.getElementById("description"); 
+ var locationz = document.getElementById("locationz");
+ var scharge = document.getElementById("scharge");		
+	     		 		
+			
+         
+		 title.oninput = function(){
+		 
+		        document.getElementById("titleoninput").innerHTML = this.value;
+		 
+		 }
+		 
+         	
+		 description.oninput = function(){	 
+          
+             document.getElementById("descriptioninput").innerHTML = this.value;
+		  
+		  
+        }
+		 
+         
+		 locationz.oninput = function(){
+		 
+		        document.getElementById("locationinput").innerHTML = "Location : "+this.value;
+		 
+		 }
+         		 
+         			 
+		 scharge.oninput = function(){
+		 
+		        document.getElementById("priceB").innerHTML = this.value+"৳";
+		 
+		 }		
+				
+	
+		 
+      
+	
+	
+	
+	function Postajob(el){ 
+	
+	 
+	
+	
+
+ var title = document.getElementById("title"); 
+  var description = document.getElementById("description"); 
+ var location = document.getElementById("location");
+ var scharge = document.getElementById("scharge");	
+ 	 
+ 
+  
+	      if(title.value.length < 10){
+		 
+		      toastr.error(titleError);  			    
+			   return;
+		 
+		 }
+		  
+		  if(description.value.length < 20){
+		 
+		      toastr.error(detailsError);   	    
+			   return;
+		 
+		 }
+		 
+		    if(locationz.value == ""){
+		 
+		        toastr.error(locationError); 	  		    
+			   return;
+		 
+		 }
+		 
+		    if(scharge.value == ""){
+		 
+		      toastr.error(schargeError);  	   		    
+			   return;
+		 
+		 } 
+	  
+	   
+	 
+	     if(!mydata || !mydata.uid){
+		      
+			  toastr.error("Your are not signed in! To post a new job you need to sign in or if you don't have an account create a new account.");  	 
+
+
+            return;			  
+		 
+		 }
+	  
+	 
+       el.disabled = true;
+	   el.innerHTML = "<span class='spinner-border spinner-border-sm mr-2' role='status' aria-hidden='true'></span>Loading...";
+	   
+	 
+	    
+ 
+	                var Request = new FormData();     
+					Request.append('UID_post',mydata.uid);  
+					Request.append('TITLE_post',title.value); 
+					Request.append('DESCRIPTION_post',description.value); 
+					Request.append('BUDGET_post',scharge.value); 
+					Request.append('ADDRESS_post',locationz.value);  
+					Request.append('What_to_do_Post','Postajobad');
+				 	var xhr = new XMLHttpRequest();
+					xhr.open('POST', '../serveNew.php', true);
+					xhr.send(Request);		
+					xhr.onreadystatechange = function() { 
+						
+                    if (this.readyState == 4 && this.status == 200) {
+					
+					   el.disabled = false;
+	                   el.innerHTML = SAVE_THIS_AD;
+						 
+						    var data = JSON.parse(this.responseText); 
+							if(data.jobid){
+							 
+						 
+							   confirm("Job posted Successfully! Redirecting...");
+							   window.location.href = "alljoblistview.html";
+							
+							
+							  
+							}else{
+							   el.style.display = "block";
+							    confirm("Something went wrong. Try again!");
+							    
+						 
+							}
+		                     
+			
+                           }
+                     };  
+	
+	
+	
+	
+	       
+	
+	}
+	 
+	 
+ 
+
+
+	 
+    CreateNot_LOGGED_IN_Menu();
+	CreateFooter();
+
+
+	 
+	   document.title = "Post your any type of job";
+	    document.getElementById("previewLabel").innerHTML = "PREVIEW";
+		document.getElementById("titleoninput").innerHTML = "I need a logo for my business";
+		 document.getElementById("descriptioninput").innerHTML = "The logo must look good ";
+		 document.getElementById("locationinput").innerHTML = "Address  : Dhaka";
+		
+		 document.getElementById("budgetICON").innerHTML = "BUDGET ";
+		 
+		 document.getElementById("kajertitleLabel").innerHTML = "What will be the title for your work?";
+		 
+		  document.getElementById("bistaritolekhun").innerHTML = "Write Details";
+		  
+		   document.getElementById("kajerlocation").innerHTML = "What is the location?";
+		   
+		    document.getElementById("kototakadeben").innerHTML = "How much will you pay the service provider?";
+			 
+			   
+		 
+		 titleError = "Your title is too short!";
+        detailsError = "Your details is too short!";
+        schargeError = "Budget not found!";
+        locationError = "Location not found!"; 
+		
+			 SAVE_THIS_AD = "POST THIS JOB";
+			 
+			   document.getElementById("postadbutton").innerHTML = SAVE_THIS_AD;
+	
+	 
+  
+  </script>
+  
+  
+  
+</body>
+
+</html>
